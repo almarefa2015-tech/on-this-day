@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>حدث في مثل هذا اليوم</title>
+  <style>
+    :root {
+      --bg-page: radial-gradient(circle at 50% 8%, #2B2214 0%, #101116 45%, #07080B 100%);
+      --bg-solid: #07080B;
+      --bg-card: linear-gradient(155deg, #252630 0%, #15161C 48%, #0E0F13 100%);
+      --bg-well: linear-gradient(180deg, #090A0D 0%, #14151B 100%);
+      --bg-btn-dark: linear-gradient(180deg, #2C2E3A 0%, #191A22 65%, #121318 100%);
+      --border-gold: rgba(212, 175, 55, 0.52);
+      --border-gold-strong: rgba(247, 223, 156, 0.85);
+      --text-main: #F7F3E9;
+      --text-muted: #B0A99F;
+      --gold-grad: linear-gradient(180deg, #FFF1C1 0%, #E7BE58 45%, #B8861B 85%, #8F640C 100%);
+      --gold-text: #F6D884;
+      --crimson-grad: linear-gradient(180deg, #F87171 0%, #DC2626 22%, #991B1B 80%, #6B0F0F 100%);
+      --crimson-lip: #4D0808;
+      --gold-lip: #694907;
+      --dark-lip: #050507;
+      /* Strong 3D Sculptural Shadows (Raised & Recessed) */
+      --shadow-card-3d:
+        0 20px 38px rgba(0, 0, 0, 0.88),
+        0 6px 14px rgba(0, 0, 0, 0.72),
+        0 0 26px rgba(212, 175, 55, 0.14),
+        inset 0 2px 2px rgba(255, 232, 170, 0.34),
+        inset 2px 0 3px rgba(255, 232, 170, 0.12),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.88);
+      --shadow-well-3d:
+        inset 0 5px 12px rgba(0, 0, 0, 0.95),
+        inset 0 2px 4px rgba(0, 0, 0, 0.85),
+        inset 0 -1px 1px rgba(255, 226, 154, 0.25),
+        0 1px 0 rgba(255, 226, 154, 0.12);
+      --shadow-btn-dark:
+        0 5px 0 var(--dark-lip),
+        0 9px 16px rgba(0, 0, 0, 0.78),
+        inset 0 2px 1px rgba(255, 232, 170, 0.25),
+        inset 0 -2px 3px rgba(0, 0, 0, 0.7);
+      --shadow-btn-crimson:
+        0 5px 0 var(--crimson-lip),
+        0 10px 22px rgba(220, 38, 38, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 5px rgba(80, 0, 0, 0.65);
+      --shadow-btn-gold:
+        0 5px 0 var(--gold-lip),
+        0 10px 22px rgba(212, 175, 55, 0.35),
+        inset 0 2px 2px rgba(255, 255, 255, 0.75),
+        inset 0 -3px 4px rgba(120, 80, 0, 0.55);
+      --emerald: #34D399;
+      --danger: #FB7185;
+    }
+
+    html.light-theme {
+      --bg-page: radial-gradient(circle at 50% 8%, #FFFDF5 0%, #EFE5D1 60%, #DFD2B8 100%);
+      --bg-solid: #EFE5D1;
+      --bg-card: linear-gradient(155deg, #FFFFFF 0%, #F7EFE0 55%, #EADEC7 100%);
+      --bg-well: linear-gradient(180deg, #D9CCB3 0%, #EDE4D3 100%);
+      --bg-btn-dark: linear-gradient(180deg, #FFFFFF 0%, #EFE6D5 70%, #E0D3BC 100%);
+      --border-gold: rgba(180, 130, 30, 0.48);
+      --border-gold-strong: rgba(180, 130, 30, 0.85);
+      --text-main: #1C1917;
+      --text-muted: #5E574E;
+      --gold-text: #8F6008;
+      --dark-lip: #B6A586;
+      --shadow-card-3d:
+        0 16px 30px rgba(90, 65, 20, 0.2),
+        0 5px 10px rgba(90, 65, 20, 0.12),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 8px rgba(150, 115, 55, 0.22);
+      --shadow-well-3d:
+        inset 0 4px 9px rgba(110, 82, 30, 0.32),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.9);
+      --shadow-btn-dark:
+        0 4px 0 var(--dark-lip),
+        0 7px 14px rgba(90, 65, 20, 0.18),
+        inset 0 2px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg-page);
+      background-color: var(--bg-solid);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 18px 14px 95px;
+    }
+
+    .hidden { display: none !important; }
+    button, select, input { font-family: inherit; }
+    button { cursor: pointer; }
+
+    svg.icon {
+      width: 16px; height: 16px;
+      stroke: currentColor; fill: none;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    svg.icon-lg { width: 22px; height: 22px; }
+    svg.icon-sm { width: 14px; height: 14px; }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-icon {
+      width: 48px; height: 48px;
+      border-radius: 15px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold-strong);
+      color: var(--gold-text);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-card-3d);
+    }
+
+    .brand h1 {
+      font-size: 21px; font-weight: 900;
+      color: var(--gold-text);
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.4), 0 1px 0 rgba(0, 0, 0, 0.8);
+    }
+
+    .brand p { font-size: 12px; color: var(--text-muted); }
+
+    .nav-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+
+    /* 3D Sculpted Buttons */
+    .nav-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 13px; border-radius: 13px;
+      font-size: 12.5px; font-weight: 700;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-btn-dark);
+      color: var(--text-main);
+      box-shadow: var(--shadow-btn-dark);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .nav-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--dark-lip), 0 4px 8px rgba(0,0,0,0.6);
+    }
+
+    .nav-btn.active {
+      background: var(--crimson-grad);
+      color: #FFFFFF;
+      border-color: rgba(254, 202, 202, 0.7);
+      box-shadow: var(--shadow-btn-crimson);
+    }
+
+    .nav-btn.active:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--crimson-lip);
+    }
+
+    .nav-badge {
+      padding: 1px 7px; border-radius: 999px; font-size: 11px;
+      background: rgba(0, 0, 0, 0.38);
+      color: var(--gold-text);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .nav-btn.active .nav-badge {
+      background: rgba(0, 0, 0, 0.35);
+      color: #FFFFFF;
+    }
+
+    .theme-btn {
+      padding: 8px 10px; border-radius: 13px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-btn-dark);
+      color: var(--gold-text);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-btn-dark);
+    }
+
+    .theme-btn:active { transform: translateY(3px); }
+
+    .btn-crimson {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 17px; border-radius: 999px;
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      background: var(--crimson-grad);
+      color: #FFFFFF;
+      font-size: 12.5px; font-weight: 800;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      box-shadow: var(--shadow-btn-crimson);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .btn-crimson:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--crimson-lip);
+    }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 15px; border-radius: 13px;
+      border: 1px solid #FFF1C1;
+      background: var(--gold-grad);
+      color: #1A1102;
+      font-size: 12.5px; font-weight: 900;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+      box-shadow: var(--shadow-btn-gold);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .btn-gold:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--gold-lip);
+    }
+
+    .btn-soft {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 13px; border-radius: 12px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-btn-dark);
+      color: var(--text-main);
+      font-size: 12px; font-weight: 700;
+      box-shadow: var(--shadow-btn-dark);
+      transition: transform 0.08s, box-shadow 0.08s;
+    }
+
+    .btn-soft:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--dark-lip);
+    }
+
+    /* 3D Sculpted Cards */
+    .card-3d {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card-3d);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 14px; right: 14px; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 232, 170, 0.78), transparent);
+      pointer-events: none;
+    }
+
+    .quick-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px;
+      border-color: var(--border-gold-strong);
+    }
+
+    .quick-banner-left { display: flex; align-items: center; gap: 11px; }
+
+    .quick-banner-icon {
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--crimson-grad);
+      border: 1px solid rgba(254, 202, 202, 0.65);
+      color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-btn-crimson);
+      flex-shrink: 0;
+    }
+
+    .quick-banner-title { font-size: 13.5px; font-weight: 800; color: var(--gold-text); }
+    .quick-banner-sub { font-size: 11.5px; color: var(--text-muted); }
+
+    .date-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+
+    .date-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-text);
+      font-size: 11px; font-weight: 800;
+      margin-bottom: 6px;
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .date-title {
+      font-size: 30px; font-weight: 900;
+      color: var(--gold-text);
+      text-shadow: 0 3px 14px rgba(212, 175, 55, 0.38), 0 2px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .date-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .controls-row {
+      margin-top: 16px; padding-top: 14px;
+      border-top: 1px solid var(--border-gold);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .picker-group {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    /* Recessed (Sunken) Inputs & Wells */
+    .select-input, .time-input {
+      padding: 7px 11px; border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-well);
+      color: var(--text-main);
+      font-size: 13px; font-weight: 700;
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .segmented {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: var(--bg-well);
+      padding: 5px; border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .count-btn {
+      padding: 6px 12px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-size: 12px; font-weight: 700;
+    }
+
+    .count-btn.active {
+      background: var(--gold-grad);
+      color: #1A1102;
+      box-shadow: 0 3px 0 var(--gold-lip), 0 4px 10px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Status bar */
+    .status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; padding: 0 4px;
+    }
+
+    .status-indicator {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    .dot.amber { background: #F59E0B; box-shadow: 0 0 8px #F59E0B; }
+    .dot.gray { background: #A8A29E; }
+
+    /* Event Cards */
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-card-3d);
+      position: relative;
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 16px; right: 16px; height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 232, 170, 0.68), transparent);
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 12px;
+    }
+
+    .card-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+
+    .year-badge {
+      padding: 4px 13px; border-radius: 11px;
+      background: var(--crimson-grad);
+      border: 1px solid rgba(254, 202, 202, 0.6);
+      color: #FFFFFF;
+      font-size: 13px; font-weight: 800;
+      box-shadow: 0 3px 0 var(--crimson-lip), 0 6px 12px rgba(220, 38, 38, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .cat-badge {
+      padding: 4px 11px; border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-text);
+      font-size: 12px; font-weight: 700;
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .date-badge {
+      padding: 4px 10px; border-radius: 9px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      font-size: 12px; font-weight: 600;
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .card-actions { display: flex; align-items: center; gap: 7px; }
+
+    .icon-btn {
+      padding: 8px; border-radius: 11px;
+      border: 1px solid var(--border-gold);
+      background: var(--bg-btn-dark);
+      color: var(--text-muted);
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-btn-dark);
+    }
+
+    .icon-btn:active { transform: translateY(2px); }
+
+    .icon-btn.saved {
+      background: var(--crimson-grad);
+      border-color: rgba(254, 202, 202, 0.7);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn-crimson);
+    }
+
+    .card-text {
+      font-size: 15.5px; font-weight: 500; line-height: 1.72;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 10px; border-top: 1px solid var(--border-gold);
+      font-size: 12px; color: var(--text-muted);
+    }
+
+    .source-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: var(--gold-text); text-decoration: none; font-weight: 700;
+    }
+
+    /* Recessed 5 Custom Time Slots */
+    .slots-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 14px; }
+
+    .slot-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 14px; border-radius: 16px;
+      background: var(--bg-well);
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-well-3d);
+    }
+
+    .slot-info { display: flex; align-items: center; gap: 10px; }
+
+    .slot-num {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--gold-grad);
+      color: #1A1102;
+      font-size: 12.5px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 0 var(--gold-lip), inset 0 1px 1px rgba(255,255,255,0.7);
+    }
+
+    .slot-controls { display: flex; align-items: center; gap: 10px; }
+
+    /* 3D Toggle Switch */
+    .switch { position: relative; display: inline-block; width: 48px; height: 26px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #0B0C10;
+      border: 1px solid var(--border-gold);
+      border-radius: 999px; transition: 0.2s;
+      box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.92);
+    }
+
+    .slider::before {
+      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 2px;
+      background: linear-gradient(180deg, #F5F5F4, #A8A29E);
+      border-radius: 50%; transition: 0.2s;
+      box-shadow: 0 3px 5px rgba(0, 0, 0, 0.8), inset 0 1px 1px #FFFFFF;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--crimson-grad);
+      border-color: rgba(254, 202, 202, 0.7);
+      box-shadow: inset 0 2px 5px rgba(80, 0, 0, 0.7), 0 0 12px rgba(220, 38, 38, 0.45);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(21px);
+      background: var(--gold-grad);
+    }
+
+    /* Floating On-Screen 3D Popup */
+    .screen-popup {
+      position: fixed; left: 14px; right: 14px; bottom: 16px;
+      max-width: 420px; z-index: 60;
+    }
+
+    @media (min-width: 640px) {
+      .screen-popup { right: auto; left: 24px; bottom: 24px; width: 410px; }
+    }
+
+    .popup-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold-strong);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow:
+        0 26px 52px rgba(0, 0, 0, 0.92),
+        0 0 30px rgba(212, 175, 55, 0.28),
+        inset 0 2px 3px rgba(255, 232, 170, 0.42),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    .popup-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px;
+    }
+
+    .popup-title { font-size: 14px; font-weight: 800; color: var(--gold-text); margin-bottom: 6px; }
+    .popup-body { font-size: 14.5px; font-weight: 500; line-height: 1.65; margin-bottom: 14px; }
+
+    .popup-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding-top: 10px; border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 80;
+      background: var(--gold-grad); color: #1A1102;
+      padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 900;
+      box-shadow: var(--shadow-btn-gold);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .empty-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px; padding: 28px 18px;
+      text-align: center; color: var(--text-muted); font-size: 14px;
+      box-shadow: var(--shadow-card-3d);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  
+    .ad-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: linear-gradient(180deg, #171820, #0A0B0E);
+      border-top: 1px solid var(--border-gold);
+      padding: 10px 14px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.75);
+    }
+    .ad-label {
+      font-size: 11px; padding: 2px 7px; border-radius: 6px;
+      background: var(--bg-well); border: 1px solid var(--border-gold); color: var(--text-muted);
+    }
+    .interstitial-overlay {
+      position: fixed; inset: 0; z-index: 95;
+      background: radial-gradient(circle at 50% 25%, #1E1F28 0%, #050507 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 20px 16px;
+    }
+    .interstitial-body {
+      max-width: 480px; width: 100%; margin: auto;
+      background: var(--bg-card); border: 2px solid var(--border-gold-strong);
+      border-radius: 26px; padding: 26px 20px; text-align: center;
+      box-shadow: var(--shadow-card-3d), 0 0 40px rgba(212, 175, 55, 0.22);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0, 0, 0, 0.78);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      width: 100%; max-width: 440px;
+      background: var(--bg-card); border: 2px solid var(--border-gold-strong);
+      border-radius: 24px; padding: 20px;
+      box-shadow: 0 26px 52px rgba(0, 0, 0, 0.95), 0 0 32px rgba(212, 175, 55, 0.25);
+    }
+    .plan-card {
+      background: var(--bg-well); border: 1px solid var(--border-gold);
+      border-radius: 16px; padding: 14px; margin-bottom: 12px;
+      box-shadow: var(--shadow-well-3d);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .plan-card.featured {
+      border-color: var(--border-gold-strong);
+      box-shadow: var(--shadow-well-3d), 0 0 18px rgba(212, 175, 55, 0.2);
+    }
+    .screen-popup { bottom: 64px !important; }
+
+  
+    /* ===== Wisdom & Self-Development Cards ===== */
+    .daily-dose-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    @media (min-width: 720px) {
+      .daily-dose-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .dose-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card-3d);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .dose-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold-grad);
+    }
+    .dose-card.selfdev::before {
+      background: var(--crimson-grad);
+    }
+    .dose-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dose-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-text);
+    }
+    .dose-card.selfdev .dose-tag {
+      background: rgba(220, 38, 38, 0.14);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #FCA5A5;
+    }
+    html.light-theme .dose-card.selfdev .dose-tag {
+      color: #991B1B;
+    }
+    .dose-subcat {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .dose-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold-text);
+      line-height: 1.45;
+    }
+    .dose-text {
+      font-size: 14.5px;
+      line-height: 1.8;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+    .dose-author {
+      font-size: 12px;
+      color: var(--gold-text);
+      font-weight: 700;
+    }
+    .dose-step-box {
+      background: var(--bg-well);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-well-3d);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+    .dose-step-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-text);
+      margin-bottom: 3px;
+    }
+    .dose-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(212, 175, 55, 0.18);
+    }
+    .dose-btn-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-done {
+      background: var(--bg-btn-dark);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn-dark);
+      transition: transform 0.12s ease;
+    }
+    .btn-done.completed {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      border-color: #34D399;
+      box-shadow: 0 4px 0 #065F46, 0 8px 16px rgba(16, 185, 129, 0.35);
+    }
+    .wisdom-stats-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg>
+        </div>
+        <div>
+          <h1>حدث في مثل هذا اليوم</h1>
+          <p>موسوعة تاريخية ورسائل ثقافية يومية</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button id="btnViewDiscover" type="button" class="nav-btn active"><span>اليوم</span></button>
+        <button id="btnViewWisdom" type="button" class="nav-btn"><span>حكم وتنمية</span></button>
+        <button id="btnViewMessages" type="button" class="nav-btn">
+          <span>أوقات الرسائل</span>
+          <span id="dailyMsgBadge" class="nav-badge">5</span>
+        </button>
+        <button id="btnViewFavorites" type="button" class="nav-btn">
+          <span>المحفوظات</span>
+          <span id="favCountBadge" class="nav-badge">0</span>
+        </button>
+        <button id="btnOpenSub" type="button" class="btn-gold" style="padding: 7px 12px; font-size: 12px;"><span id="lblSubBtn">اشترك • بدون إعلانات</span></button>
+        <button id="btnThemeToggle" type="button" aria-label="تبديل المظهر" class="theme-btn">
+          <svg id="themeIconSvg" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="card-3d quick-banner">
+      <div class="quick-banner-left">
+        <div class="quick-banner-icon">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+        </div>
+        <div>
+          <p class="quick-banner-title">رسائل الشاشة اليومية (5 مواعيد مخصّصة)</p>
+          <p id="autoStatusLine" class="quick-banner-sub">تعمل حسب الأوقات الخمسة التي تحددها بنفسك</p>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="btnGoToSchedule" type="button" class="btn-soft">ضبط الأوقات</button>
+        <button id="btnTriggerPopupNow" type="button" class="btn-crimson">اعرض رسالة الآن</button>
+      </div>
+    </div>
+
+    <main id="discoverView">
+      <section class="card-3d">
+        <div class="date-row">
+          <div>
+            <span class="date-pill" id="dateSubtitle">تاريخ اليوم</span>
+            <h2 id="activeDateTitle" class="date-title">26 نوفمبر</h2>
+          </div>
+
+          <div class="date-nav">
+            <button id="btnPrevDay" type="button" class="btn-soft">أمس</button>
+            <button id="btnToday" type="button" class="btn-gold">اليوم</button>
+            <button id="btnNextDay" type="button" class="btn-soft">غداً</button>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="picker-group">
+            <label for="selectMonth">تاريخ آخر:</label>
+            <select id="selectMonth" class="select-input"></select>
+            <select id="selectDay" class="select-input"></select>
+          </div>
+
+          <div class="segmented">
+            <button type="button" data-count="1" class="count-btn">معلومة</button>
+            <button type="button" data-count="2" class="count-btn active">معلومتان</button>
+            <button type="button" data-count="4" class="count-btn">4 معلومات</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="dailyDoseContainer" class="daily-dose-grid"></section>
+
+      <div class="status-bar">
+        <div class="status-indicator">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">عرض مختارات موثّقة</span>
+        </div>
+        <button id="btnShuffle" type="button" class="btn-soft">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+          <span>معلومة أخرى من نفس اليوم</span>
+        </button>
+      </div>
+
+      <section id="cardsContainer" class="cards-grid"></section>
+    </main>
+
+
+    <main id="wisdomView" class="hidden">
+      <section class="card-3d" style="margin-bottom: 14px;">
+        <div class="date-row" style="margin-bottom: 10px;">
+          <div>
+            <span class="date-pill" id="wisdomDatePill">جرعة اليوم</span>
+            <h2 style="font-size: 19px; font-weight: 900; color: var(--gold-text); margin-top: 4px;">حكم ومواعظ وتنمية الذات</h2>
+            <p style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">حكمة وموعظة + نصيحة عملية لتطوير الذات لكل يوم في السنة</p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px;">
+            <span id="selfDevStreakBadge" class="wisdom-stats-pill">أيام الإنجاز: 0</span>
+            <button id="btnShuffleWisdom" type="button" class="btn-gold" style="font-size: 12px; padding: 7px 13px;">حكمة ونصيحة أخرى</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="wisdomViewMainCards" class="daily-dose-grid"></section>
+
+      <div class="status-bar" style="margin-top: 10px;">
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--gold-text);">مختارات إضافية من الحكم ونصائح التطوير</h3>
+      </div>
+      <section id="wisdomExtraList" class="daily-dose-grid"></section>
+    </main>
+
+    <main id="messagesView" class="hidden">
+      <section class="card-3d">
+        <div class="date-row" style="margin-bottom: 10px;">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 800; color: var(--gold-text);">تحديد الأوقات الخمسة للرسائل</h2>
+            <p style="font-size: 12px; color: var(--text-muted);">اختر ساعة كل رسالة وفعّلها لتظهر لك على الهاتف تلقائياً</p>
+          </div>
+          <button id="btnSaveSchedule" type="button" class="btn-gold">حفظ وتفعيل المواعيد</button>
+        </div>
+
+        <div id="customSlotsContainer" class="slots-grid"></div>
+      </section>
+
+      <div class="status-bar">
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--gold-text);">محتوى رسائل اليوم (تاريخ، حيوان، إنسان، نبات)</h3>
+      </div>
+      <div id="dailyMessagesList" class="cards-grid"></div>
+    </main>
+
+    <main id="favoritesView" class="hidden">
+      <div class="status-bar">
+        <h2 style="font-size: 17px; font-weight: 800; color: var(--gold-text);">المعلومات المحفوظة</h2>
+        <button id="btnClearFavorites" type="button" class="btn-soft hidden" style="color: var(--danger);">مسح الكل</button>
+      </div>
+      <div id="favoritesContainer" class="cards-grid"></div>
+    </main>
+  </div>
+
+  <div id="screenPopup" class="screen-popup hidden">
+    <div class="popup-box">
+      <div class="popup-head">
+        <div class="card-badges">
+          <span id="popupSlotBadge" class="year-badge" style="font-size: 11px; padding: 3px 9px;">رسالة 1 من 5</span>
+          <span id="popupCategoryBadge" class="cat-badge" style="font-size: 11px; padding: 3px 9px;">حدث في مثل هذا اليوم</span>
+        </div>
+        <button id="btnClosePopup" type="button" aria-label="إغلاق الرسالة" class="icon-btn">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <h3 id="popupTitle" class="popup-title">حدث في مثل هذا اليوم</h3>
+      <p id="popupBody" class="popup-body"></p>
+
+      <div class="popup-foot">
+        <a id="popupSourceLink" href="https://ar.wikipedia.org" target="_blank" rel="noopener noreferrer" class="source-link" style="font-size: 12px;">
+          <span id="popupSourceName">المصدر</span>
+        </a>
+        <div style="display: flex; gap: 6px;">
+          <button id="btnPopupSave" type="button" class="btn-soft" style="font-size: 12px;">حفظ</button>
+          <button id="btnPopupNext" type="button" class="btn-crimson" style="font-size: 12px; padding: 6px 12px;">الرسالة التالية</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="adBannerSlot" class="ad-banner">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span class="ad-label">إعلان</span>
+      <span style="font-size: 12px; color: var(--text-muted);">مساحة إعلانات Google AdMob</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <button id="btnPreviewInterstitial" type="button" class="btn-soft" style="padding: 5px 10px; font-size: 11px;">معاينة إعلان كامل</button>
+      <button id="btnRemoveAdsBanner" type="button" class="btn-crimson" style="padding: 6px 12px; font-size: 11.5px;">إزالة الإعلانات</button>
+    </div>
+  </div>
+
+  <div id="interstitialAdModal" class="interstitial-overlay hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="ad-label" style="font-size: 12px; padding: 4px 10px;">إعلان ملء الشاشة • Google AdMob</span>
+      <button id="btnCloseInterstitial" type="button" class="btn-soft" disabled>انتظر (4)</button>
+    </div>
+    <div class="interstitial-body">
+      <span class="cat-badge" style="margin-bottom: 12px; display: inline-block;">إعلان مموّل</span>
+      <h2 style="font-size: 22px; font-weight: 900; color: var(--gold-text); margin-bottom: 10px;">مساحة إعلان بملء الشاشة</h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">يظهر هذا الإعلان للمستخدمين غير المشتركين عند التنقل بين الشاشات أو استعراض أحداث أخرى.</p>
+      <button id="btnRemoveAdsFromFull" type="button" class="btn-gold" style="width: 100%; padding: 11px;">إزالة الإعلانات ($4.99 / سنة فقط)</button>
+    </div>
+    <div style="text-align: center; font-size: 11.5px; color: var(--text-muted);">Google AdMob Interstitial Placement</div>
+  </div>
+
+  <div id="subModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="card-top" style="margin-bottom: 12px;">
+        <h2 style="font-size: 18px; font-weight: 900; color: var(--gold-text);">النسخة الخالية من الإعلانات</h2>
+        <button id="btnCloseSub" type="button" class="btn-soft" style="padding: 4px 10px;">إغلاق</button>
+      </div>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 14px;">اشترك لإزالة جميع الإعلانات (البانر وملء الشاشة) نهائياً:</p>
+      <div class="plan-card featured">
+        <div>
+          <span class="cat-badge" style="margin-bottom: 4px; display: inline-block;">سعر رمزي</span>
+          <p style="font-size: 15px; font-weight: 800; color: var(--gold-text);">اشتراك سنوي</p>
+          <p style="font-size: 13.5px; font-weight: 800;">$4.99 / سنة</p>
+        </div>
+        <button id="btnSubYearly" type="button" class="btn-crimson">اشترك سنوياً</button>
+      </div>
+      <div id="activeSubBox" class="hidden" style="text-align: center; padding-top: 8px; border-top: 1px solid var(--border-gold);">
+        <p style="font-size: 13px; color: var(--emerald); font-weight: 800; margin-bottom: 8px;">الاشتراك مفعّل — الإعلانات متوقفة</p>
+        <button id="btnCancelSubDemo" type="button" class="btn-soft" style="font-size: 11.5px;">إعادة عرض الإعلانات (للتجربة)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"><span id="toastMsg">تم الحفظ</span></div>
+
+  <script>
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
+    const DAYS_IN_MONTH = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+    const FALLBACK_EVENTS = {
+      '11-26': [
+        {
+          id: '11-26-1382', year: 1382, category: 'تاريخ وحضارات',
+          text: 'السلطان برقوق بن أنس يتولى الحكم في مصر، ليصبح مؤسس دولة المماليك الثانية (المماليك البرجية).',
+          url: 'https://ar.wikipedia.org/wiki/%D9%88%D9%8A%D9%83%D9%8A%D8%A8%D9%8A%D8%AF%D9%8A%D8%A7:%D9%81%D9%8A_%D9%87%D8%B0%D8%A7_%D8%A7%D9%84%D9%8A%D9%88%D9%85/26_%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1',
+          sourceTitle: 'ويكيبيديا العربية'
+        },
+        {
+          id: '11-26-1922', year: 1922, category: 'آثار واكتشافات',
+          text: 'عالم الآثار البريطاني هوارد كارتر واللورد كارنارفون يدخلان مقبرة الفرعون توت عنخ آمون في وادي الملوك لأول مرة منذ أكثر من 3000 عام.',
+          url: 'https://en.wikipedia.org/wiki/November_26', sourceTitle: 'ويكيبيديا'
+        },
+        {
+          id: '11-26-1965', year: 1965, category: 'علوم وفضاء',
+          text: 'فرنسا تطلق قمرها الصناعي الأول «أستيريكس» على متن صاروخ ديامان من قاعدة حماقير، لتصبح ثالث دولة تصل إلى الفضاء الخارجي.',
+          url: 'https://simple.wikipedia.org/wiki/November_26', sourceTitle: 'ويكيبيديا'
+        },
+        {
+          id: '11-26-2003', year: 2003, category: 'طيران وتكنولوجيا',
+          text: 'طائرة «كونكورد» الأسرع من الصوت تقوم برحلتها الأخيرة فوق مدينة بريستول في المملكة المتحدة.',
+          url: 'https://simple.wikipedia.org/wiki/November_26', sourceTitle: 'ويكيبيديا'
+        },
+        {
+          id: '11-26-2011', year: 2011, category: 'علوم وفضاء',
+          text: 'وكالة ناسا تطلق مهمة «مختبر علوم المريخ» وعلى متنها المركبة الجوالة «كيوريوسيتي» (Curiosity) باتجاه كوكب المريخ.',
+          url: 'https://en.wikipedia.org/wiki/November_26', sourceTitle: 'ويكيبيديا'
+        },
+        {
+          id: '11-26-2018', year: 2018, category: 'علوم وفضاء',
+          text: 'المسبار الآلي «إنسايت» (InSight) التابع لوكالة ناسا يهبط بنجاح على سطح كوكب المريخ في منطقة إيليزيوم بلانيتيا.',
+          url: 'https://en.wikipedia.org/wiki/November_26', sourceTitle: 'ويكيبيديا'
+        }
+      ]
+    };
+
+    const CULTURAL_FACTS = {
+      animal: [
+        {
+          id: 'cul-ani-1', category: 'عالم الحيوان', title: 'معلومة عن الحيوان',
+          text: 'تمتلك الفيلة أطول فترة حمل بين الثدييات، حيث تستمر من 640 إلى 660 يوماً (قرابة عامين)، ويبلغ متوسط وزن الفيل حديث الولادة نحو 113 كيلوغراماً.',
+          url: 'https://www.aljazeera.net/misc/2022/6/12/%D8%B5%D8%AF%D9%82-%D8%A3%D9%88-%D9%84%D8%A7-%D8%AA%D8%B5%D8%AF%D9%82-13-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA',
+          sourceTitle: 'الجزيرة نت'
+        },
+        {
+          id: 'cul-ani-2', category: 'عالم الحيوان', title: 'معلومة عن الحيوان',
+          text: 'تختار الأبقار «أفضل صديق» لها داخل القطيع، وعندما يُفصل هؤلاء الأصدقاء المقربون ترتفع ضربات قلبها كعلامة واضحة على التوتر.',
+          url: 'https://www.aljazeera.net/misc/2022/6/12/%D8%B5%D8%AF%D9%82-%D8%A3%D9%88-%D9%84%D8%A7-%D8%AA%D8%B5%D8%AF%D9%82-13-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA',
+          sourceTitle: 'الجزيرة نت'
+        },
+        {
+          id: 'cul-ani-3', category: 'عالم الحيوان', title: 'معلومة عن الحيوان',
+          text: 'رغم أن الكوجر (البوما) من القطط البرية الكبيرة، فإنها لا تستطيع الزئير مثل الأسود والنمور، بل تُصدر خرخرة تشبه القطط المنزلية.',
+          url: 'https://www.aljazeera.net/misc/2022/6/12/%D8%B5%D8%AF%D9%82-%D8%A3%D9%88-%D9%84%D8%A7-%D8%AA%D8%B5%D8%AF%D9%82-13-%D8%AD%D9%82%D9%8A%D9%82%D8%A9-%D8%B9%D9%86-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA',
+          sourceTitle: 'الجزيرة نت'
+        }
+      ],
+      human: [
+        {
+          id: 'cul-hum-1', category: 'جسم الإنسان', title: 'معلومة عن الإنسان',
+          text: 'يستهلك دماغ الإنسان نحو 20% من إجمالي طاقة الجسم، على الرغم من أن وزنه لا يمثل سوى 2% فقط من وزن الجسم الكلي.',
+          url: 'https://www.arabcont.com/magala/details-925-15-2', sourceTitle: 'مجلة المقاولون العرب'
+        },
+        {
+          id: 'cul-hum-2', category: 'جسم الإنسان', title: 'معلومة عن الإنسان',
+          text: 'تحتوي رئتا الإنسان على أكثر من 300 مليون حويصلة هوائية، وتكون الرئة اليسرى أصغر قليلاً من اليمنى لإتاحة مساحة للقلب.',
+          url: 'https://www.aljazeera.net/health/2022/6/23/%D8%AD%D9%82%D8%A7%D8%A6%D9%82-%D9%85%D8%AB%D9%8A%D8%B1%D8%A9-%D8%B9%D9%86-%D8%AC%D8%B3%D9%85-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86',
+          sourceTitle: 'الجزيرة نت'
+        },
+        {
+          id: 'cul-hum-3', category: 'جسم الإنسان', title: 'معلومة عن الإنسان',
+          text: 'أجسادنا تكون أطول في الصباح مقارنةً بالليل، لأن الغضاريف الموجودة في العمود الفقري تنضغط تدريجياً بفعل الجاذبية خلال النهار.',
+          url: 'https://aawsat.com/%D9%8A%D9%88%D9%85%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%B4%D8%B1%D9%82/5228225-%D8%A3%D8%AC%D8%B3%D8%A7%D8%AF%D9%86%D8%A7-%D8%A3%D8%B7%D9%88%D9%84-%D9%81%D9%8A-%D8%A7%D9%84%D8%B5%D8%A8%D8%A7%D8%AD-7-%D8%AD%D9%82%D8%A7%D8%A6%D9%82-%D8%BA%D8%B1%D9%8A%D8%A8%D8%A9-%D8%B9%D9%86-%D8%AC%D8%B3%D9%85-%D8%A7%D9%84%D8%A5%D9%86%D8%B3%D8%A7%D9%86',
+          sourceTitle: 'الشرق الأوسط'
+        }
+      ],
+      plant: [
+        {
+          id: 'cul-plt-1', category: 'عالم النبات', title: 'معلومة عن النبات',
+          text: 'يوجد على كوكب الأرض نحو 410,000 نوع مختلف من النباتات، ولولاها لارتفع تركيز ثاني أكسيد الكربون في الغلاف الجوي إلى مستويات خطيرة.',
+          url: 'https://ar.wikipedia.org/wiki/%D8%B9%D9%84%D9%85_%D8%A7%D9%84%D9%86%D8%A8%D8%A7%D8%AA',
+          sourceTitle: 'ويكيبيديا العربية'
+        },
+        {
+          id: 'cul-plt-2', category: 'عالم النبات', title: 'معلومة عن النبات',
+          text: 'قدّر فريق أكاديمي وجود أكثر من 3 تريليونات شجرة على سطح الأرض، أي بمعدل يقارب 400 شجرة لكل إنسان يعيش على الكوكب.',
+          url: 'https://ar.wikipedia.org/wiki/%D8%B4%D8%AC%D8%B1%D8%A9',
+          sourceTitle: 'ويكيبيديا العربية'
+        },
+        {
+          id: 'cul-plt-3', category: 'عالم النبات', title: 'معلومة عن النبات',
+          text: 'تتنفس الأشجار والنباتات ليلاً ونهاراً، لكن سرعة عملية البناء الضوئي تجعل المحصلة النهائية هي امتصاص ثاني أكسيد الكربون وإطلاق الأكسجين.',
+          url: 'https://ar.wikipedia.org/wiki/%D8%B4%D8%AC%D8%B1%D8%A9',
+          sourceTitle: 'ويكيبيديا العربية'
+        }
+      ]
+    };
+
+    const DEFAULT_SLOTS = [
+      { id: 1, label: 'الرسالة الأولى (حدث اليوم)', time: '09:00', enabled: true },
+      { id: 2, label: 'الرسالة الثانية (عالم الحيوان)', time: '12:30', enabled: true },
+      { id: 3, label: 'الرسالة الثالثة (جسم الإنسان)', time: '15:30', enabled: true },
+      { id: 4, label: 'الرسالة الرابعة (عالم النبات)', time: '18:30', enabled: true },
+      { id: 5, label: 'الرسالة الخامسة (حدث تاريخي)', time: '21:00', enabled: true }
+    ];
+
+    const todayObj = new Date();
+    const state = {
+      month: todayObj.getMonth() + 1,
+      day: todayObj.getDate(),
+      displayCount: 2,
+      offset: 0,
+      view: 'discover',
+      isLoading: false,
+      sourceMode: 'fallback',
+      cache: {},
+      favorites: [],
+      isLight: false,
+      slots: JSON.parse(JSON.stringify(DEFAULT_SLOTS)),
+      popupIndex: 0,
+      firedToday: {},
+      readSlots: {},
+      currentPopupItem: null
+    };
+
+    function loadSavedState() {
+      try {
+        const savedFavs = localStorage.getItem('otd_favorites_v1');
+        if (savedFavs) {
+          const parsed = JSON.parse(savedFavs);
+          if (Array.isArray(parsed)) state.favorites = parsed;
+        }
+        const savedLight = localStorage.getItem('otd_light_v2');
+        if (savedLight === 'true') {
+          state.isLight = true;
+          document.documentElement.classList.add('light-theme');
+        }
+        const savedSlots = localStorage.getItem('otd_custom_slots_v1');
+        if (savedSlots) {
+          const parsedSlots = JSON.parse(savedSlots);
+          if (Array.isArray(parsedSlots) && parsedSlots.length === 5) state.slots = parsedSlots;
+        }
+      } catch (e) {}
+    }
+
+    function persistFavorites() { try { localStorage.setItem('otd_favorites_v1', JSON.stringify(state.favorites)); } catch (e) {} }
+    function persistSlots() { try { localStorage.setItem('otd_custom_slots_v1', JSON.stringify(state.slots)); } catch (e) {} }
+    function persistTheme() { try { localStorage.setItem('otd_light_v2', state.isLight ? 'true' : 'false'); } catch (e) {} }
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function getDateKey(m, d) { return `${pad2(m)}-${pad2(d)}`; }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2300);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ المعلومة')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('تم نسخ المعلومة');
+      } catch (e) { showToast('تعذّر النسخ تلقائياً'); }
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function inferCategory(text) {
+      if (/فضاء|ناسا|قمر|كوكب|مسبار|المريخ|صاروخ|علم|اكتشاف|نوبل|طب|فيزياء|كيمياء/.test(text)) return 'علوم واكتشافات';
+      if (/طائرة|اختراع|قطار|إنترنت|حاسوب|تقنية|تكنولوجيا/.test(text)) return 'تكنولوجيا';
+      if (/سلطان|ملك|إمبراطور|معركة|حرب|استقلال|دولة|تأسيس|مقبرة|فرعون|دستور/.test(text)) return 'تاريخ وحضارات';
+      if (/رواية|شاعر|فيلم|موسيقى|جامعة|أدب|فن/.test(text)) return 'ثقافة وفنون';
+      return 'حدث تاريخي';
+    }
+
+    async function fetchEventsForDate(month, day) {
+      const key = getDateKey(month, day);
+      if (state.cache[key]) { state.sourceMode = state.cache[key].sourceMode; return state.cache[key].items; }
+      state.isLoading = true; renderStatus();
+      try {
+        const url = `https://ar.wikipedia.org/api/rest_v1/feed/onthisday/events/${pad2(month)}/${pad2(day)}`;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(url, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (!res.ok) throw new Error('API error');
+        const data = await res.json();
+        const rawEvents = Array.isArray(data.events) ? data.events : [];
+        if (rawEvents.length > 0) {
+          const normalized = rawEvents.filter(ev => ev && ev.text && ev.year).map((ev, idx) => {
+            const pageUrl = ev.pages && ev.pages[0] && ev.pages[0].content_urls && ev.pages[0].content_urls.desktop
+              ? ev.pages[0].content_urls.desktop.page
+              : `https://ar.wikipedia.org/wiki/${day}_${encodeURIComponent(ARABIC_MONTHS[month - 1])}`;
+            return { id: `${key}-${ev.year}-${idx}`, year: ev.year, category: inferCategory(ev.text), text: ev.text, url: pageUrl, sourceTitle: 'ويكيبيديا العربية' };
+          });
+          const curated = FALLBACK_EVENTS[key] || [];
+          const combined = curated.length > 0 ? [...curated, ...normalized.slice(0, 12)] : normalized;
+          state.cache[key] = { items: combined, sourceMode: 'live' }; state.sourceMode = 'live'; state.isLoading = false;
+          return combined;
+        }
+      } catch (err) {}
+      state.isLoading = false;
+      const fallback = FALLBACK_EVENTS[key];
+      if (fallback && fallback.length > 0) {
+        state.cache[key] = { items: fallback, sourceMode: 'fallback' }; state.sourceMode = 'fallback';
+        return fallback;
+      }
+      state.sourceMode = 'empty'; return [];
+    }
+
+    function getDailyFiveMessages() {
+      const key = getDateKey(state.month, state.day);
+      const dayEvents = (state.cache[key] && state.cache[key].items) || FALLBACK_EVENTS['11-26'] || [];
+      const seed = state.month * 31 + state.day;
+      const hist1 = dayEvents[0] || FALLBACK_EVENTS['11-26'][0];
+      const hist2 = dayEvents[1] || dayEvents[0] || FALLBACK_EVENTS['11-26'][1];
+      const animalFact = CULTURAL_FACTS.animal[seed % CULTURAL_FACTS.animal.length];
+      const humanFact = CULTURAL_FACTS.human[seed % CULTURAL_FACTS.human.length];
+      const plantFact = CULTURAL_FACTS.plant[seed % CULTURAL_FACTS.plant.length];
+      const year1 = hist1.year < 0 ? `${Math.abs(hist1.year)} ق.م` : `${hist1.year} م`;
+      const year2 = hist2.year < 0 ? `${Math.abs(hist2.year)} ق.م` : `${hist2.year} م`;
+      return [
+        { slotIndex: 0, time: state.slots[0].time, id: `msg-${key}-0-${hist1.id}`, category: 'حدث في مثل هذا اليوم', title: `حدث في مثل هذا اليوم (${state.day} ${ARABIC_MONTHS[state.month - 1]} ${year1})`, text: hist1.text, url: hist1.url, sourceTitle: hist1.sourceTitle },
+        { slotIndex: 1, time: state.slots[1].time, id: `msg-${key}-1-${animalFact.id}`, category: animalFact.category, title: animalFact.title, text: animalFact.text, url: animalFact.url, sourceTitle: animalFact.sourceTitle },
+        { slotIndex: 2, time: state.slots[2].time, id: `msg-${key}-2-${humanFact.id}`, category: humanFact.category, title: humanFact.title, text: humanFact.text, url: humanFact.url, sourceTitle: humanFact.sourceTitle },
+        { slotIndex: 3, time: state.slots[3].time, id: `msg-${key}-3-${plantFact.id}`, category: plantFact.category, title: plantFact.title, text: plantFact.text, url: plantFact.url, sourceTitle: plantFact.sourceTitle },
+        { slotIndex: 4, time: state.slots[4].time, id: `msg-${key}-4-${hist2.id}`, category: 'حدث في مثل هذا اليوم', title: `حدث في مثل هذا اليوم (${state.day} ${ARABIC_MONTHS[state.month - 1]} ${year2})`, text: hist2.text, url: hist2.url, sourceTitle: hist2.sourceTitle }
+      ];
+    }
+
+    async function scheduleNativeNotifications() {
+      const messages = getDailyFiveMessages();
+      const enabledCount = state.slots.filter(s => s.enabled).length;
+      updateAutoStatusLine();
+      try {
+        const cap = window.Capacitor;
+        const LN = cap && cap.Plugins && cap.Plugins.LocalNotifications;
+        if (LN) {
+          const perm = await LN.requestPermissions();
+          if (perm && perm.display === 'granted') {
+            await LN.cancel({ notifications: [101, 102, 103, 104, 105].map(id => ({ id })) });
+            const notifications = [];
+            state.slots.forEach((slot, idx) => {
+              if (!slot.enabled) return;
+              const [hh, mm] = slot.time.split(':').map(Number);
+              notifications.push({
+                id: 101 + idx, title: messages[idx].title, body: messages[idx].text,
+                schedule: { on: { hour: hh, minute: mm }, repeats: true, allowWhileIdle: true }
+              });
+            });
+            if (notifications.length > 0) await LN.schedule({ notifications });
+            showToast(`تمت جدولة ${enabledCount} إشعارات يومية على هاتفك`);
+            return;
+          }
+        }
+      } catch (e) {}
+      try { if ('Notification' in window && Notification.permission === 'default') await Notification.requestPermission(); } catch (e) {}
+      showToast(`تم حفظ ${enabledCount} مواعيد يومية بنجاح`);
+    }
+
+    function updateAutoStatusLine() {
+      const enabledTimes = state.slots.filter(s => s.enabled).map(s => s.time);
+      const line = document.getElementById('autoStatusLine');
+      line.textContent = enabledTimes.length === 0
+        ? 'جميع الأوقات متوقفة حالياً — اضغط ضبط الأوقات للتفعيل'
+        : `مفعّل (${enabledTimes.length} مواعيد): ${enabledTimes.join(' • ')}`;
+    }
+
+    function checkScheduledTimeLoop() {
+      const now = new Date();
+      const hhmm = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+      const dayKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+      state.slots.forEach((slot, idx) => {
+        const firedKey = `${dayKey}-${slot.id}-${hhmm}`;
+        if (slot.enabled && slot.time === hhmm && !state.firedToday[firedKey]) {
+          state.firedToday[firedKey] = true;
+          showOnScreenPopup(idx);
+        }
+      });
+    }
+
+    function showOnScreenPopup(index) {
+      const messages = getDailyFiveMessages();
+      const idx = ((index % messages.length) + messages.length) % messages.length;
+      const msg = messages[idx];
+      state.popupIndex = idx; state.currentPopupItem = msg; state.readSlots[msg.id] = true;
+      document.getElementById('popupSlotBadge').textContent = `رسالة ${idx + 1} من ${messages.length}`;
+      document.getElementById('popupCategoryBadge').textContent = msg.category;
+      document.getElementById('popupTitle').textContent = msg.title;
+      document.getElementById('popupBody').textContent = msg.text;
+      document.getElementById('popupSourceName').textContent = `المصدر: ${msg.sourceTitle}`;
+      document.getElementById('popupSourceLink').href = msg.url;
+      document.getElementById('screenPopup').classList.remove('hidden');
+      try { if ('Notification' in window && Notification.permission === 'granted') new Notification(msg.title, { body: msg.text }); } catch (e) {}
+      if (state.view === 'messages') renderDailyMessagesList();
+    }
+
+    function hideOnScreenPopup() { document.getElementById('screenPopup').classList.add('hidden'); }
+    function isFavorite(id) { return state.favorites.some(item => item.id === id); }
+
+    function toggleFavorite(item) {
+      if (isFavorite(item.id)) {
+        state.favorites = state.favorites.filter(f => f.id !== item.id);
+        showToast('أُزيلت من المحفوظات');
+      } else {
+        state.favorites.unshift({ ...item, dateLabel: `${state.day} ${ARABIC_MONTHS[state.month - 1]}` });
+        showToast('حُفظت في المحفوظات');
+      }
+      persistFavorites(); updateFavBadge();
+      if (state.view === 'discover') renderCards();
+      else if (state.view === 'favorites') renderFavorites();
+    }
+
+    function updateFavBadge() { document.getElementById('favCountBadge').textContent = state.favorites.length; }
+
+    function renderStatus() {
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+      if (state.isLoading) { dot.className = 'dot amber'; text.textContent = 'جاري جلب أحداث هذا اليوم من ويكيبيديا...'; }
+      else if (state.sourceMode === 'live') { dot.className = 'dot'; text.textContent = 'محدّث من أرشيف ويكيبيديا العربية'; }
+      else if (state.sourceMode === 'fallback') { dot.className = 'dot amber'; text.textContent = 'عرض مختارات موثّقة'; }
+      else { dot.className = 'dot gray'; text.textContent = 'تعذّر الاتصال بأرشيف ويكيبيديا لهذا التاريخ'; }
+    }
+
+    function createEventCard(item, showDateBadge = false) {
+      const saved = isFavorite(item.id);
+      const card = document.createElement('article');
+      card.className = 'event-card';
+      const yearLabel = item.year ? (item.year < 0 ? `${Math.abs(item.year)} ق.م` : `${item.year} م`) : '';
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-badges">
+            ${yearLabel ? `<span class="year-badge">${yearLabel}</span>` : ''}
+            <span class="cat-badge">${item.category || 'حدث تاريخي'}</span>
+            ${showDateBadge && item.dateLabel ? `<span class="date-badge">${item.dateLabel}</span>` : ''}
+          </div>
+          <div class="card-actions">
+            <button type="button" data-action="copy" class="icon-btn" title="نسخ المعلومة">
+              <svg class="icon" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+            <button type="button" data-action="fav" class="icon-btn ${saved ? 'saved' : ''}" title="${saved ? 'إزالة من المحفوظات' : 'حفظ المعلومة'}">
+              <svg class="icon" viewBox="0 0 24 24" style="${saved ? 'fill: currentColor;' : ''}"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="card-text">${escapeHtml(item.text)}</p>
+        <div class="card-footer">
+          <span>المصدر: ${escapeHtml(item.sourceTitle || 'ويكيبيديا')}</span>
+          ${item.url ? `<a href="${item.url}" target="_blank" rel="noopener noreferrer" class="source-link"><span>اقرأ المزيد</span></a>` : ''}
+        </div>
+      `;
+      card.querySelector('[data-action="copy"]').addEventListener('click', () => {
+        const prefix = yearLabel ? `حدث في مثل هذا اليوم (${state.day} ${ARABIC_MONTHS[state.month - 1]} ${yearLabel}): ` : '';
+        copyText(`${prefix}${item.text}`);
+      });
+      card.querySelector('[data-action="fav"]').addEventListener('click', () => toggleFavorite(item));
+      return card;
+    }
+
+    function renderCustomSlots() {
+      const container = document.getElementById('customSlotsContainer');
+      container.innerHTML = '';
+      state.slots.forEach((slot, idx) => {
+        const row = document.createElement('div');
+        row.className = 'slot-row';
+        row.innerHTML = `
+          <div class="slot-info">
+            <span class="slot-num">${idx + 1}</span>
+            <span style="font-size: 13px; font-weight: 700;">${slot.label}</span>
+          </div>
+          <div class="slot-controls">
+            <input type="time" class="time-input" value="${slot.time}" data-slot-time="${idx}" />
+            <label class="switch">
+              <input type="checkbox" ${slot.enabled ? 'checked' : ''} data-slot-toggle="${idx}" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        `;
+        row.querySelector('[data-slot-time]').addEventListener('change', (e) => {
+          state.slots[idx].time = e.target.value || '09:00'; persistSlots(); updateAutoStatusLine();
+        });
+        row.querySelector('[data-slot-toggle]').addEventListener('change', (e) => {
+          state.slots[idx].enabled = e.target.checked; persistSlots(); updateAutoStatusLine();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    function renderDateHeader() {
+      document.getElementById('activeDateTitle').textContent = `${state.day} ${ARABIC_MONTHS[state.month - 1]}`;
+      const isToday = state.month === (todayObj.getMonth() + 1) && state.day === todayObj.getDate();
+      document.getElementById('dateSubtitle').textContent = isToday ? 'تاريخ اليوم' : 'تاريخ مختار';
+      document.getElementById('selectMonth').value = String(state.month);
+      populateDaysSelect(state.month);
+      document.getElementById('selectDay').value = String(state.day);
+    }
+
+    function renderCards() {
+      const container = document.getElementById('cardsContainer');
+      const key = getDateKey(state.month, state.day);
+      const entry = state.cache[key];
+      const items = entry ? entry.items : [];
+      renderStatus(); container.innerHTML = '';
+      if (state.isLoading && items.length === 0) {
+        container.innerHTML = `<div class="empty-box">جاري تحميل أحداث هذا اليوم...</div>`;
+        return;
+      }
+      if (items.length === 0) {
+        container.innerHTML = `<div class="empty-box"><p style="margin-bottom: 12px;">لم نتمكن من تحميل أحداث هذا التاريخ حالياً. جرّب العودة لتاريخ اليوم (26 نوفمبر).</p><button id="btnFallbackToday" type="button" class="btn-crimson">العودة إلى 26 نوفمبر</button></div>`;
+        const btn = document.getElementById('btnFallbackToday');
+        if (btn) btn.addEventListener('click', () => setDate(11, 26));
+        return;
+      }
+      const count = Math.min(state.displayCount, items.length);
+      for (let i = 0; i < count; i++) {
+        const idx = (state.offset + i) % items.length;
+        container.appendChild(createEventCard(items[idx], false));
+      }
+    }
+
+    function renderDailyMessagesList() {
+      const container = document.getElementById('dailyMessagesList');
+      const messages = getDailyFiveMessages();
+      container.innerHTML = '';
+      messages.forEach((msg, idx) => {
+        const isRead = !!state.readSlots[msg.id];
+        const el = document.createElement('article');
+        el.className = 'event-card';
+        el.innerHTML = `
+          <div class="card-top">
+            <div class="card-badges">
+              <span class="year-badge" style="font-size: 12px;">${state.slots[idx].time}</span>
+              <span class="cat-badge">${msg.category}</span>
+            </div>
+            <div class="card-actions" style="gap: 8px;">
+              <span style="font-size: 11px; color: ${isRead ? 'var(--emerald)' : 'var(--text-muted)'};">${isRead ? 'عُرضت' : 'مجدولة'}</span>
+              <button type="button" data-show-idx="${idx}" class="btn-soft" style="font-size: 11.5px;">اعرضها الآن</button>
+            </div>
+          </div>
+          <p class="card-text" style="font-size: 15px;">${escapeHtml(msg.text)}</p>
+          <div class="card-footer">
+            <span>المصدر: ${escapeHtml(msg.sourceTitle)}</span>
+            <a href="${msg.url}" target="_blank" rel="noopener noreferrer" class="source-link">التفاصيل</a>
+          </div>
+        `;
+        el.querySelector('[data-show-idx]').addEventListener('click', () => showOnScreenPopup(idx));
+        container.appendChild(el);
+      });
+    }
+
+    function renderFavorites() {
+      const container = document.getElementById('favoritesContainer');
+      const clearBtn = document.getElementById('btnClearFavorites');
+      container.innerHTML = '';
+      if (state.favorites.length === 0) {
+        clearBtn.classList.add('hidden');
+        container.innerHTML = `<div class="empty-box">لا توجد معلومات محفوظة بعد. اضغط على أيقونة الحفظ في أي بطاقة لإضافتها هنا.</div>`;
+        return;
+      }
+      clearBtn.classList.remove('hidden');
+      state.favorites.forEach(item => container.appendChild(createEventCard(item, true)));
+    }
+
+    function populateMonthsSelect() {
+      const selectMonth = document.getElementById('selectMonth');
+      selectMonth.innerHTML = '';
+      ARABIC_MONTHS.forEach((name, idx) => {
+        const opt = document.createElement('option');
+        opt.value = String(idx + 1); opt.textContent = name;
+        selectMonth.appendChild(opt);
+      });
+    }
+
+    function populateDaysSelect(month) {
+      const selectDay = document.getElementById('selectDay');
+      const maxDays = DAYS_IN_MONTH[month - 1] || 31;
+      selectDay.innerHTML = '';
+      for (let d = 1; d <= maxDays; d++) {
+        const opt = document.createElement('option');
+        opt.value = String(d); opt.textContent = String(d);
+        selectDay.appendChild(opt);
+      }
+    }
+
+    async function setDate(month, day) {
+      const maxD = DAYS_IN_MONTH[month - 1] || 31;
+      state.month = month; state.day = Math.min(day, maxD); state.offset = 0;
+      state.wisdomOffset = 0;
+      renderDateHeader();
+      renderDailyDose();
+      if (state.view === 'wisdom') renderWisdomView();
+      const key = getDateKey(state.month, state.day);
+      if (!state.cache[key] && FALLBACK_EVENTS[key]) {
+        state.cache[key] = { items: FALLBACK_EVENTS[key], sourceMode: 'fallback' }; state.sourceMode = 'fallback';
+      }
+      renderCards();
+      await fetchEventsForDate(state.month, state.day);
+      renderCards();
+      if (state.view === 'messages') renderDailyMessagesList();
+    }
+
+    function shiftDate(deltaDays) {
+      const d = new Date(2024, state.month - 1, state.day);
+      d.setDate(d.getDate() + deltaDays);
+      setDate(d.getMonth() + 1, d.getDate());
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.getElementById('discoverView').classList.add('hidden');
+      document.getElementById('wisdomView').classList.add('hidden');
+      document.getElementById('messagesView').classList.add('hidden');
+      document.getElementById('favoritesView').classList.add('hidden');
+      document.getElementById('btnViewDiscover').classList.remove('active');
+      document.getElementById('btnViewWisdom').classList.remove('active');
+      document.getElementById('btnViewMessages').classList.remove('active');
+      document.getElementById('btnViewFavorites').classList.remove('active');
+      if (view === 'discover') {
+        document.getElementById('discoverView').classList.remove('hidden');
+        document.getElementById('btnViewDiscover').classList.add('active');
+        renderDailyDose();
+        renderCards();
+      } else if (view === 'wisdom') {
+        document.getElementById('wisdomView').classList.remove('hidden');
+        document.getElementById('btnViewWisdom').classList.add('active');
+        renderWisdomView();
+      } else if (view === 'messages') {
+        document.getElementById('messagesView').classList.remove('hidden');
+        document.getElementById('btnViewMessages').classList.add('active');
+        renderCustomSlots(); renderDailyMessagesList();
+      } else {
+        document.getElementById('favoritesView').classList.remove('hidden');
+        document.getElementById('btnViewFavorites').classList.add('active');
+        renderFavorites();
+      }
+    }
+
+    function updateCountButtons() {
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-count')) === state.displayCount);
+      });
+    }
+
+    function updateThemeIcon() {
+      const svg = document.getElementById('themeIconSvg');
+      svg.innerHTML = state.isLight
+        ? '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>';
+    }
+
+    
+    
+    const ADMOB_IDS = {
+      banner: 'ca-app-pub-2190356904946294/4986580163',
+      interstitial: 'ca-app-pub-2190356904946294/5822963773'
+    };
+
+    async function initNativeAdMob() {
+      try {
+        const cap = window.Capacitor;
+        const AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
+        if (!AdMob) return;
+        await AdMob.initialize({ initializeForTesting: false });
+        if (!otdSubPlan) {
+          await AdMob.showBanner({
+            adId: ADMOB_IDS.banner,
+            adSize: 'ADAPTIVE_BANNER',
+            position: 'BOTTOM_CENTER',
+            margin: 0
+          });
+          await AdMob.prepareInterstitial({ adId: ADMOB_IDS.interstitial });
+        }
+      } catch (e) {}
+    }
+
+    async function showNativeInterstitialIfReady() {
+      try {
+        const cap = window.Capacitor;
+        const AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
+        if (AdMob && !otdSubPlan) {
+          await AdMob.showInterstitial();
+          await AdMob.prepareInterstitial({ adId: ADMOB_IDS.interstitial });
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function hideNativeAdMobBanner() {
+      try {
+        const cap = window.Capacitor;
+        const AdMob = cap && cap.Plugins && cap.Plugins.AdMob;
+        if (AdMob) await AdMob.hideBanner();
+      } catch (e) {}
+    }
+
+    let otdInterstitialTimer = null;
+    let otdSubPlan = null;
+    let otdNavCount = 0;
+
+    function loadOtdSub() {
+      try { otdSubPlan = localStorage.getItem('otd_sub_plan_v1') || null; } catch (e) {}
+    }
+    function saveOtdSub() {
+      try {
+        if (otdSubPlan) localStorage.setItem('otd_sub_plan_v1', otdSubPlan);
+        else localStorage.removeItem('otd_sub_plan_v1');
+      } catch (e) {}
+    }
+    function updateOtdSubUI() {
+      const adEl = document.getElementById('adBannerSlot');
+      const activeBox = document.getElementById('activeSubBox');
+      const btnLbl = document.getElementById('lblSubBtn');
+      if (otdSubPlan) {
+        adEl.classList.add('hidden');
+        document.getElementById('interstitialAdModal').classList.add('hidden');
+        activeBox.classList.remove('hidden');
+        btnLbl.textContent = 'VIP بدون إعلانات';
+        hideNativeAdMobBanner();
+      } else {
+        adEl.classList.remove('hidden');
+        activeBox.classList.add('hidden');
+        btnLbl.textContent = 'اشترك • بدون إعلانات';
+      }
+    }
+    async function showOtdInterstitial() {
+      if (await showNativeInterstitialIfReady()) return;
+      if (otdSubPlan) return;
+      const modal = document.getElementById('interstitialAdModal');
+      const closeBtn = document.getElementById('btnCloseInterstitial');
+      modal.classList.remove('hidden');
+      let sec = 4;
+      closeBtn.disabled = true;
+      closeBtn.textContent = 'انتظر (' + sec + ')';
+      clearInterval(otdInterstitialTimer);
+      otdInterstitialTimer = setInterval(() => {
+        sec--;
+        if (sec <= 0) {
+          clearInterval(otdInterstitialTimer);
+          closeBtn.disabled = false;
+          closeBtn.textContent = '✕ إغلاق الإعلان';
+        } else {
+          closeBtn.textContent = 'انتظر (' + sec + ')';
+        }
+      }, 1000);
+    }
+
+
+    // ===== Wisdom & Self-Development Module (366 Days Offline) =====
+    const WISDOM_BANK = [{"text": "من عرف نفسه فقد عرف ربه، ومن جهل قدره تاه في دروب الحياة.", "author": "حكمة عربية", "category": "معرفة الذات"}, {"text": "ليس الشديد بالصُّرَعة، إنما الشديد الذي يملك نفسه عند الغضب.", "author": "حديث شريف", "category": "ضبط النفس"}, {"text": "قيمة كل امرئ ما يحسنه، فلا تستصغر مهارةً تتقنها.", "author": "علي بن أبي طالب", "category": "الإتقان"}, {"text": "الوقت كالسيف إن لم تقطعه قطعك، فاجعل لكل ساعة أثراً.", "author": "مثل عربي", "category": "إدارة الوقت"}, {"text": "إذا أردت أن تُطاع فأمر بما يُستطاع، واللين يفتح ما لا يفتحه العنف.", "author": "حكمة عربية", "category": "القيادة والحكمة"}, {"text": "لا تؤجل عمل اليوم إلى الغد، فإن للغد أعماله وهمومه.", "author": "حكمة مأثورة", "category": "الإنجاز"}, {"text": "رب كلمةٍ طيبةٍ أحيت قلباً، ورب كلمةٍ قاسيةٍ هدمت وُدّاً.", "author": "موعظة", "category": "الكلمة الطيبة"}, {"text": "العلم صيدٌ والكتابة قيدُه، فقيّد صيودك بالحبال الواثقة.", "author": "الإمام الشافعي", "category": "طلب العلم"}, {"text": "الاستمرارية القليلة خيرٌ من الانقطاع الكثير، وأحب الأعمال أدومها وإن قل.", "author": "موعظة نبوية", "category": "الاستمرارية"}, {"text": "لا تنظر إلى صِغر الخطوة، بل انظر إلى اتجاهها وثباتك عليها.", "author": "حكمة معاصرة", "category": "المثابرة"}, {"text": "الصمت في موضعه حكمة، والكلام في موضعه قوة.", "author": "حكمة عربية", "category": "الحكمة"}, {"text": "من استغنى بالله أغناه، ومن قنع بما قُسم له عاش مطمئناً.", "author": "موعظة", "category": "القناعة"}, {"text": "التجارب مدرسةٌ لا تمنح شهادتها إلا لمن دفع ثمنها صبراً وتعلماً.", "author": "حكمة مأثورة", "category": "التعلم"}, {"text": "احفظ لسانك أيها الإنسان لا يلدغنّك إنه ثعبان.", "author": "الإمام الشافعي", "category": "حفظ اللسان"}, {"text": "من سار على الدرب وصل، ولو كانت خطواته بطيئة.", "author": "مثل عربي", "category": "الإصرار"}, {"text": "الغنى غنى النفس لا كثرة العَرَض، والسعادة رضا لا تكديس.", "author": "موعظة", "category": "السعادة"}, {"text": "عامل الناس بما تحب أن يعاملوك به، فالأثر الجميل يعود لصاحبه.", "author": "حكمة إنسانية", "category": "الأخلاق"}, {"text": "لا تيأس إذا تعثرت أقدامك، فالسقوط أول درسٍ في الوقوف الثابت.", "author": "حكمة معاصرة", "category": "التفاؤل"}, {"text": "الصديق وقت الضيق، والمعدن الأصيل يظهر عند الشدائد.", "author": "مثل عربي", "category": "الصداقة"}, {"text": "الاعتذار عند الخطأ شجاعة الكبار، والمكابرة ضعف الصغار.", "author": "حكمة مأثورة", "category": "التواضع"}, {"text": "من راقب الناس مات هماً، ومن انشغل بإصلاح نفسه فاز وارتاح.", "author": "حكمة عربية", "category": "راحة البال"}, {"text": "النجاح ليس محطةً تصل إليها، بل أسلوب حياةٍ تمارسه كل يوم.", "author": "حكمة معاصرة", "category": "النجاح"}, {"text": "النية الصادقة تبارك العمل القليل، والرياء يُفسد العمل الكثير.", "author": "موعظة", "category": "الإخلاص"}, {"text": "تعلّم من الأمس، وعِش اليوم، وخطّط لغدك بأملٍ وعمل.", "author": "حكمة عالمية", "category": "التوازن"}, {"text": "لا تقارن بدايتك بموسم حصاد غيرك؛ لكل إنسان توقيته.", "author": "حكمة معاصرة", "category": "الثقة بالنفس"}, {"text": "الرزق مقسوم، ولكن السعي مطلوب، والتوكل لا يعني التواكل.", "author": "موعظة", "category": "السعي والتوكل"}, {"text": "من تواضع لله رفعه، ومن تكبّر على الناس سقط من أعينهم.", "author": "موعظة نبوية", "category": "التواضع"}, {"text": "أعظم انتصارٍ هو انتصارك على كسلك وعاداتك السيئة.", "author": "حكمة مأثورة", "category": "مجاهدة النفس"}, {"text": "ما خاب من استخار، ولا ندم من استشار أهل الخبرة والأمانة.", "author": "حكمة عربية", "category": "الشورى"}, {"text": "القلب السليم أنقى نعمة؛ لا تحمل فيه حقداً يُثقل خطواتك.", "author": "موعظة", "category": "سلامة الصدر"}, {"text": "اجعل لك خبيئةً من عملٍ صالحٍ لا يعلمها إلا الله.", "author": "موعظة", "category": "الإخلاص"}, {"text": "الفرص لا تنتظر المترددين؛ استعد جيداً ثم أقدم بشجاعة.", "author": "حكمة معاصرة", "category": "الشجاعة"}, {"text": "إذا ضاق عليك أمرٌ فوسّعه بالاستغفار والعمل الهادئ.", "author": "موعظة", "category": "الطمأنينة"}, {"text": "حسن الاستماع نصف الحكمة، وبابٌ واسعٌ لكسب القلوب.", "author": "حكمة عربية", "category": "التواصل"}, {"text": "العقل زينة، والعمل به ثمرة، وتركه خسارة.", "author": "حكمة مأثورة", "category": "التفكير"}, {"text": "لا تستهن بقطرة الماء؛ فتكرارها يحفر الصخر الأصم.", "author": "حكمة عربية", "category": "المثابرة"}, {"text": "برّ الوالدين بابٌ من أبواب التوفيق والبركة في العمر والرزق.", "author": "موعظة", "category": "البر"}, {"text": "الشكر قيدٌ للنعم الموجودة، وصيدٌ للنعم المفقودة.", "author": "عمر بن عبد العزيز", "category": "الشكر"}, {"text": "من أتقن فن التغافل عن الصغائر، عاش في سلامٍ مع نفسه والناس.", "author": "الإمام أحمد بن حنبل", "category": "التغافل"}, {"text": "الأخلاق الحسنة هي الرصيد الذي لا ينفد مهما تغيّرت الظروف.", "author": "حكمة مأثورة", "category": "الأخلاق"}, {"text": "لا تحكم على كتابٍ من غلافه، ولا على إنسانٍ من لحظة ضعفه.", "author": "حكمة إنسانية", "category": "الإنصاف"}, {"text": "الهدوء عند الأزمات هو نصف الحل، والتسرّع هو نصف المشكلة.", "author": "حكمة عربية", "category": "الحلم"}, {"text": "ازرع جميلاً ولو في غير موضعه، فلن يضيع جميلٌ أينما زُرعا.", "author": "شعر وحكمة", "category": "العطاء"}, {"text": "الهمّة العالية تصنع من الظروف العادية نتائج استثنائية.", "author": "حكمة معاصرة", "category": "علو الهمة"}, {"text": "تفقّد نيتك كل صباح، فالطريق الصحيح يبدأ بقلبٍ صادق.", "author": "موعظة", "category": "تجديد النية"}, {"text": "المعرفة وحدها لا تغيّر حياتك، بل تطبيق ما تعرفه.", "author": "حكمة معاصرة", "category": "العمل بالعلم"}, {"text": "من حفظ وقته حفظ عمره، ومن أضاعه أضاع أثمن ما يملك.", "author": "ابن القيم", "category": "قيمة العمر"}, {"text": "الابتسامة في وجه أخيك صدقة، وهي أسرع جسرٍ بين القلوب.", "author": "موعظة نبوية", "category": "البشاشة"}, {"text": "لا تجعل الخوف من الخطأ يمنعك من المحاولة؛ فالمحاولة شرف.", "author": "حكمة معاصرة", "category": "الإقدام"}, {"text": "الصدق منجاةٌ وإن خِفت عاقبته، والكذب مهلكةٌ وإن ظننت فيه نجاة.", "author": "حكمة عربية", "category": "الصدق"}, {"text": "كل يومٍ جديدٍ هو صفحةٌ بيضاء؛ فاكتب فيها ما يسرك أن تراه.", "author": "موعظة", "category": "البدايات الجديدة"}, {"text": "احترم من هم أصغر منك وتعلّم ممن هم أكبر منك، تسلم من الغرور.", "author": "حكمة إنسانية", "category": "التواضع"}, {"text": "قلة الكلام فيما لا يعنيك تحفظ هيبتك وتزيد تركيزك.", "author": "حكمة عربية", "category": "الوقار"}, {"text": "الشفاء من القلق يبدأ بالتركيز على ما تملك تغييره الآن.", "author": "حكمة معاصرة", "category": "السكينة"}, {"text": "المرء على دين خليله، فاختر صحبةً ترفعك ولا تسحبك للخلف.", "author": "موعظة نبوية", "category": "الصحبة الصالحة"}, {"text": "لا تتحدث عن خططك كثيراً؛ دع نتائجك تتحدث نيابةً عنك.", "author": "حكمة مأثورة", "category": "الكتمان والإنجاز"}, {"text": "العطاء لا يُنقص المال، بل يوسّع الصدر ويبارك في الرزق.", "author": "موعظة", "category": "الكرم"}, {"text": "الصبر ليس انتظاراً سلبياً، بل ثباتٌ مع حسن العمل والرجاء.", "author": "حكمة مأثورة", "category": "الصبر"}, {"text": "أقرب الناس إلى النجاح من يعترف بجهله ويسارع للتعلم.", "author": "حكمة عربية", "category": "التعلم المستمر"}, {"text": "دُم على الخير ولو قليلاً، فالقليل الدائم يبني الجبال.", "author": "موعظة", "category": "الثبات"}];
+    const SELF_DEV_BANK = [{"title": "قاعدة الـ 5 دقائق", "tip": "إذا شعرت بكسل تجاه مهمة مهمة، التزم بالعمل عليها لـ 5 دقائق فقط؛ أصعب جزء دائماً هو كسر حاجز البداية.", "step": "اختر مهمة مؤجلة الآن واضبط مؤقتاً لـ 5 دقائق وابدأ فوراً.", "category": "الإنتاجية"}, {"title": "أهم 3 مهام فقط", "tip": "القوائم الطويلة تشتتك؛ حدّد كل صباح 3 مهام رئيسية فقط لو أنجزتها يكون يومك ناجحاً.", "step": "اكتب أهم 3 مهام ليومك في ورقة أو ملاحظات هاتفك الآن.", "category": "التخطيط"}, {"title": "أول 30 دقيقة بدون هاتف", "tip": "تصفح الأخبار ووسائل التواصل فور الاستيقاظ يشتت ذهنك طوال اليوم ويستنزف طاقتك المبكرة.", "step": "غداً صباحاً اترك الهاتف جانباً أول نصف ساعة بعد الاستيقاظ.", "category": "العادات الصباحية"}, {"title": "قاعدة الدقيقتين", "tip": "أي مهمة تستغرق أقل من دقيقتين (رد سريع، ترتيب مكتب، إرسال ملف) نفّذها فوراً ولا تؤجلها.", "step": "نفّذ الآن مهمتين صغيرتين مؤجلتين منذ أيام.", "category": "الإنجاز"}, {"title": "اشرب الماء قبل القهوة", "tip": "الجسم يفقد سوائل أثناء النوم؛ كوب ماء صباحي ينشّط الدماغ ويحسّن التركيز قبل الكافيين.", "step": "اشرب كوباً كبيراً من الماء الآن واجعله عادة يومية.", "category": "الطاقة والصحة"}, {"title": "تنظيف المساحة يصفّي الذهن", "tip": "الفوضى البصرية حولك تسرق جزءاً من تركيزك دون أن تشعر.", "step": "رتّب مكتبك أو المكان الذي تجلس فيه لمدة 3 دقائق الآن.", "category": "التركيز"}, {"title": "قوة كلمة «لا» بلطف", "tip": "موافقتك على كل طلب ثانوي تعني قول «لا» لأهدافك وأولوياتك الحقيقية.", "step": "اعتذر اليوم بلطف عن التزام واحد غير ضروري لحماية وقتك.", "category": "الحدود الصحية"}, {"title": "تعلّم 15 دقيقة يومياً", "tip": "ربع ساعة يومياً من القراءة أو التعلم تساوي أكثر من 90 ساعة خبرة خلال سنة واحدة.", "step": "اقرأ 5 صفحات من كتاب مفيد أو شاهد درساً قصيراً اليوم.", "category": "التعلم المستمر"}, {"title": "مراجعة المساء السريعة", "tip": "تقييم يومك في دقيقتين قبل النوم يمنع تكرار نفس الأخطاء ويوضح لك خطة الغد.", "step": "قبل النوم اسأل نفسك: ما أفضل شيء أنجزته اليوم؟ وما الذي سأحسّنه غداً؟", "category": "الوعي الذاتي"}, {"title": "العمل العميق بـ 25 دقيقة", "tip": "تقنية بومودورو (25 دقيقة تركيز تام + 5 دقائق راحة) تضاعف إنتاجيتك وتمنع الإرهاق.", "step": "ضع الهاتف على الصامت واعمل بتركيز متواصل 25 دقيقة على مهمة واحدة.", "category": "التركيز"}, {"title": "المشي 15 دقيقة لتجديد الأفكار", "tip": "الحركة الخفيفة ترفع تدفق الدم للدماغ وتحلّ كثيراً من العقد الذهنية التي يعجز عنها الجلوس.", "step": "امشِ اليوم 15 دقيقة بدون تصفح الهاتف وتأمّل أفكارك.", "category": "الصحة الذهنية"}, {"title": "اكتب فكرتك قبل أن تطير", "tip": "الدماغ صُمّم لتوليد الأفكار لا لتخزينها؛ تفريغ أفكارك على الورق يريح عقلك فوراً.", "step": "افتح ملاحظة جديدة بعنوان «أفكاري» وسجّل فيها 3 أفكار تدور ببالك الآن.", "category": "التنظيم"}, {"title": "توقّف عن تعدد المهام", "tip": "التنقل السريع بين 4 مهام يضيع 40% من وقتك ويزيد الأخطاء؛ أنجز واحدة ثم انتقل للتالية.", "step": "أغلق كل التبويبات والتطبيقات غير الضرورية وركز على عمل واحد فقط.", "category": "الإنتاجية"}, {"title": "امتنان يومي لـ 3 نعم", "tip": "تدريب العقل على ملاحظة النعم يخفّض التوتر ويرفع الرضا النفسي بشكل ملموس.", "step": "عدّد في نفسك أو اكتب 3 نعم في حياتك تشكر الله عليها اليوم.", "category": "الراحة النفسية"}, {"title": "جهّز ملابس وأدوات الغد ليلاً", "tip": "تقليل القرارات الصغيرة صباحاً يحفظ طاقتك الذهنية للقرارات والأعمال الكبيرة.", "step": "الليلة جهّز ما تحتاجه لصباح الغد قبل أن تنام.", "category": "الاستعداد"}, {"title": "استمع لتفهم لا لترد", "tip": "الإنصات الكامل للطرف الآخر دون مقاطعة يجعلك أكثر تأثيراً واحتراماً في كل نقاش.", "step": "في محادثتك القادمة اليوم، استمع للنهاية قبل أن تبدأ بتجهيز ردك.", "category": "مهارات التواصل"}, {"title": "قلّل إشعارات الهاتف", "tip": "كل إشعار غير مهم يقطع تركيزك ويحتاج عقلك بعدها لدقائق حتى يعود لنفس العمق.", "step": "أوقف إشعارات تطبيقين غير مهمين من إعدادات هاتفك الآن.", "category": "التركيز"}, {"title": "ابدأ بأصعب مهمة صباحاً", "tip": "إنجاز المهمة الأثقل في بداية اليوم يمنحك دفعة ثقة وراحة نفسية لبقية النهار.", "step": "حدّد أصعب مهمة لديك وابدأ بها أولاً قبل المهام السهلة.", "category": "الأولويات"}, {"title": "تحويل الشكوى إلى سؤال عملي", "tip": "بدل أن تسأل «لماذا حدث هذا لي؟» اسأل «ما أفضل خطوة أستطيع فعلها الآن؟».", "step": "اختر مشكلة تشغلك واكتب حلاً عملياً واحداً يمكنك تجربته اليوم.", "category": "حل المشكلات"}, {"title": "تنفّس عميق عند التوتر", "tip": "شهيق 4 ثوانٍ، حبس 4 ثوانٍ، زفير 6 ثوانٍ يهدّئ الجهاز العصبي خلال أقل من دقيقة.", "step": "جرّب هذا التمرين 3 مرات متتالية الآن واشعر بالفرق.", "category": "إدارة التوتر"}, {"title": "التوفير التلقائي البسيط", "tip": "الادخار لا يحتاج دخلاً ضخماً، بل عادةً ثابتة ولو بنسبة صغيرة فور استلام أي دخل.", "step": "حدّد نسبة ثابتة (ولو 5% أو 10%) تدّخرها تلقائياً من دخلك القادم.", "category": "الوعي المالي"}, {"title": "سؤال التطوير الذاتي", "tip": "كل مهارة تتعلمها اليوم تزيد قيمتك وفرصك في المستقبل؛ استثمر في نفسك أولاً.", "step": "اختر مهارة واحدة تريد إتقانها هذا الشهر وحدّد لها 20 دقيقة يومياً.", "category": "تطوير المهارات"}, {"title": "النوم الكافي استثمار لا رفاهية", "tip": "قلة النوم تضعف الذاكرة والقرار والمزاج؛ النوم الجيد يضاعف جودة ساعات يقظتك.", "step": "حدّد موعداً ثابتاً للنوم الليلة وأبعد الشاشات قبله بـ 30 دقيقة.", "category": "الطاقة والصحة"}, {"title": "تواصل مع شخص يهمك", "tip": "العلاقات الطيبة هي أكبر مصدر للاستقرار النفسي؛ لا تنتظر المناسبات للسؤال عن أحبائك.", "step": "أرسل رسالة طيبة أو اتصل بشخص عزيز لم تتحدث معه منذ فترة.", "category": "العلاقات"}, {"title": "احذف ما لا ينفعك رقمياً", "tip": "الحسابات السلبية تسرق سلامك النفسي وتغذي المقارنة؛ نقّي ما تتابعه كما تنقّي طعامك.", "step": "ألغِ متابعة 3 حسابات تسبب لك التوتر أو تضيع وقتك اليوم.", "category": "التوازن الرقمي"}, {"title": "تجزئة الهدف الكبير", "tip": "الأهداف الضخمة تسبب التجمّد والمماطلة؛ قسّمها إلى خطوات صغيرة واضحة يسهل تنفيذها.", "step": "اختر هدفاً كبيراً لديك وقسّمه إلى 3 خطوات صغيرة قابلة للتنفيذ هذا الأسبوع.", "category": "تحقيق الأهداف"}, {"title": "الاحتفال بالإنجازات الصغيرة", "tip": "تقدير تقدمك البسيط يحفّز عقلك على الاستمرار بدلاً من الشعور الدائم بالتقصير.", "step": "كافئ نفسك اليوم بشيء بسيط تحبه بعد إنهاء مهامك الأساسية.", "category": "التحفيز"}, {"title": "قاعدة التحسن بنسبة 1%", "tip": "لست بحاجة لتغيير حياتك في يوم واحد؛ تحسّن بنسبة 1% يومياً يصنع فرقاً هائلاً خلال أشهر.", "step": "اختر عادة إيجابية واحدة وطوّرها اليوم بخطوة صغيرة جداً.", "category": "بناء العادات"}, {"title": "الإنفاق الواعي (قاعدة 24 ساعة)", "tip": "قبل شراء أي شيء غير ضروري، انتظر 24 ساعة؛ غالباً سيزول اندفاع الشراء وتوفر مالك.", "step": "طبّق قاعدة الـ 24 ساعة على أي مشتريات غير أساسية هذا الأسبوع.", "category": "الوعي المالي"}, {"title": "قراءة ملخص أو مقال مفيد", "tip": "تغذية العقل بأفكار جديدة يومياً تفتح لك آفاقاً وحلولاً لم تكن تخطر ببالك.", "step": "اقرأ اليوم مقالاً واحداً في مجال عملك أو شغفك واستخلص منه فائدة واحدة.", "category": "الثقافة"}, {"title": "تجنّب الرد وأنت غاضب", "tip": "القرارات والردود وقت الانفعال تكلّفك كثيراً؛ التأجيل 10 دقائق ينقذك من ندم طويل.", "step": "إذا استفزّك موقف اليوم، خذ نفساً عميقاً وأجّل ردك حتى تهدأ.", "category": "الذكاء العاطفي"}, {"title": "توثيق الدروس المستفادة", "tip": "الخطأ الذي تتعلم منه ليس فشلاً بل خبرة مجانية؛ دوّن الدرس كي لا يتكرر.", "step": "اكتب درساً واحداً مهماً تعلّمته من تجربة سابقة وكيف ستستفيد منه.", "category": "النمو الشخصي"}, {"title": "الوضوح قبل السرعة", "tip": "السرعة في الاتجاه الخاطئ لا تقرّبك من هدفك؛ توقف دقيقة لتتأكد أنك تعمل على الشيء الصحيح.", "step": "اسأل نفسك الآن: هل ما أفعله اليوم يقرّبني فعلاً من هدفي الأهم؟", "category": "التركيز الاستراتيجي"}, {"title": "تحسين لغة الجسد", "tip": "الوقوف والجلوس بظهر مستقيم يرفع ثقتك بنفسك ويحسّن تنفسك ونشاطك فوراً.", "step": "عدّل جلستك الآن، افرد كتفيك، وتنفّس بعمق.", "category": "الحضور والثقة"}, {"title": "التعلم بالتعليم", "tip": "أفضل طريقة لترسيخ أي معلومة جديدة هي أن تشرحها لشخص آخر بأسلوبك البسيط.", "step": "شارك اليوم معلومة مفيدة تعلّمتها مع صديق أو فرد من عائلتك.", "category": "التعلم"}, {"title": "تخصيص وقت للراحة بدون ذنب", "tip": "الراحة الذكية جزء من الإنتاجية وليست عكسها؛ العقل المرهق ينتج نصف جودته.", "step": "خذ اليوم 15 دقيقة راحة حقيقية بدون عمل وبدون شعور بالذنب.", "category": "التوازن"}, {"title": "التدقيق في مصاريفك الأسبوعية", "tip": "معرفة أين يذهب مالك هي الخطوة الأولى للسيطرة عليه وتنميته.", "step": "راجع مصاريف آخر 3 أيام وحدّد بنداً واحداً يمكنك تقليله بسهولة.", "category": "الوعي المالي"}, {"title": "استبدال عادة لا مجرد تركها", "tip": "ترك عادة سيئة يصبح أسهل بكثير عندما تضع مكانها عادة إيجابية تملأ نفس الفراغ.", "step": "إذا أردت تقليل تصفح الهاتف، استبدله بكتاب قصير أو مشي خفيف.", "category": "بناء العادات"}, {"title": "التحدث مع نفسك بلطف", "tip": "الجلد الذاتي القاسي لا يصنع نجاحاً بل يُحبطك؛ وجّه لنفسك النصيحة كما توجهها لصديق عزيز.", "step": "استبدل اليوم أي جملة نقد قاسٍ لنفسك بجملة تشجيع عملية.", "category": "الصحة النفسية"}, {"title": "تنظيم ملفاتك وصورك", "tip": "ترتيب هاتفك وجهازك يوفّر عليك وقت البحث ويعطيك شعوراً فورياً بالانضباط.", "step": "احذف 10 صور أو ملفات غير ضرورية من هاتفك خلال دقيقتين الآن.", "category": "التنظيم"}, {"title": "المبادرة بالخير الصغير", "tip": "إدخال السرور على غيرك بكلمة أو مساعدة بسيطة يرفع سعادتك أنت أولاً.", "step": "قدّم اليوم معروفاً بسيطاً لشخص حولك دون انتظار مقابل.", "category": "العطاء"}, {"title": "أسئلة الجودة العالية", "tip": "جودة حياتك مرتبطة بجودة الأسئلة التي تطرحها على نفسك يومياً.", "step": "اسأل نفسك اليوم: كيف يمكنني جعل هذا العمل أسهل وأجمل؟", "category": "التفكير الإبداعي"}, {"title": "التعرض لضوء الشمس صباحاً", "tip": "ضوء النهار المبكر يضبط ساعتك البيولوجية ويحسّن نومك ومزاجك في الليل.", "step": "افتح النافذة أو اخرج لضوء النهار لمدة 5 إلى 10 دقائق اليوم.", "category": "الطاقة والصحة"}, {"title": "إغلاق المهام المفتوحة", "tip": "المهام شبه المكتملة تستنزف طاقتك الذهنية في الخلفية؛ إغلاقها يمنحك صفاءً فورياً.", "step": "أكمل اليوم مهمة واحدة كانت متوقفة عند 80% وأغلقها نهائياً.", "category": "الإنجاز"}, {"title": "تحديد موعد نهائي لنفسك", "tip": "العمل يتمدد ليملأ الوقت المتاح له؛ وضع وقت محدد ينجز المهمة بنصف الزمن.", "step": "حدّد ساعة انتهاء واضحة لمهمتك الحالية والتزم بها.", "category": "إدارة الوقت"}, {"title": "الفضول الإيجابي", "tip": "طرح سؤال «كيف يعمل هذا؟» يبقي عقلك شاباً ومبدعاً في أي عمر.", "step": "ابحث اليوم عن إجابة لسؤال علمي أو عملي كان يثير فضولك.", "category": "التعلم المستمر"}, {"title": "فصل العمل عن وقت الأسرة", "tip": "الحضور الذهني الكامل مع عائلتك ولو لساعة أفضل من الجلوس معهم ساعات وأنت منشغل بالهاتف.", "step": "خصّص اليوم وقتاً صافياً مع أسرتك وضع الهاتف بعيداً.", "category": "التوازن"}, {"title": "التخطيط للأسبوع قبل بدايته", "tip": "عشر دقائق تخطيط في نهاية الأسبوع توفّر عليك ساعات من التخبط خلال أيام العمل.", "step": "اكتب أهم 3 أهداف تريد تحقيقها خلال الأيام السبعة القادمة.", "category": "التخطيط"}, {"title": "تطوير جودة أسئلتك للآخرين", "tip": "السؤال الذكي يفتح أبواب المعرفة والفرص أكثر من الإجابات الجاهزة.", "step": "استشر اليوم شخصاً ذا خبرة في خطوة تفكر فيها.", "category": "النمو المهني"}, {"title": "التدرّب على الامتنان للمواقف الصعبة", "tip": "كل موقف صعب مررت به صنع فيك صلابة وخبرة لم تكن لتملكها بدونه.", "step": "تذكّر تحدياً قديماً تجاوزته واشعر بالفخر بقدرتك على الصمود.", "category": "المرونة النفسية"}, {"title": "تبسيط الروتين اليومي", "tip": "التعقيد عدو الاستمرارية؛ كلما كان روتينك أبسط، سهل عليك الالتزام به كل يوم.", "step": "اختر عادة واحدة تريد بناءها واجعل بدايتها أسهل مما تتصور.", "category": "بناء العادات"}, {"title": "الكتابة الواضحة والمختصرة", "tip": "القدرة على إيصال فكرتك في جمل قصيرة وواضحة مهارة نادرة تفتح لك أبواباً كثيرة.", "step": "في رسالتك القادمة اليوم، راجعها واحذف الكلمات الزائدة لتصبح أوضح.", "category": "مهارات التواصل"}, {"title": "حماية ساعة الذروة الذهنية", "tip": "لكل شخص ساعتان في اليوم يكون فيهما في قمة تركيزه؛ لا تهدرهما في أعمال روتينية.", "step": "اكتشف أفضل ساعتين لتركيزك وخصّصهما لأهم عمل لديك.", "category": "الإنتاجية"}, {"title": "التعلم من النقد البنّاء", "tip": "النقد الصادق هدية مجانية تكشف لك زوايا لا تراها بنفسك؛ استقبله بهدوء واستفد منه.", "step": "خذ ملاحظة سمعتها مؤخراً واسأل نفسك: ما الجزء المفيد فيها لأطبقه؟", "category": "الذكاء العاطفي"}, {"title": "توسيع دائرة راحتك بخطوة", "tip": "النمو الحقيقي يحدث دائماً خارج منطقة الراحة المألوفة ولو بخطوة صغيرة.", "step": "افعل اليوم شيئاً مفيداً كنت تتردد في تجربته.", "category": "الشجاعة"}, {"title": "مراجعة أهدافك الشهرية", "tip": "الأهداف التي لا تُراجع تُنسى؛ نظرة سريعة أسبوعياً تُبقي بوصلتك مضبوطة.", "step": "راجع هدفك الأهم لهذا الشهر وقِس أين وصلت فيه الآن.", "category": "تحقيق الأهداف"}, {"title": "الهدوء الصباحي قبل الزحام", "tip": "الاستيقاظ قبل الجميع ولو بـ 15 دقيقة يمنحك بداية هادئة وتفوقاً نفسياً طوال اليوم.", "step": "جرّب غداً الاستيقاظ أبكر بـ 15 دقيقة لبدء يومك بهدوء.", "category": "العادات الصباحية"}, {"title": "ترك أثر طيب في كل مكان", "tip": "اجعل قاعدتك البسيطة: اترك كل مكان وكل شخص تقابله أفضل قليلاً مما وجدته.", "step": "بادر اليوم بابتسامة أو كلمة شكر صادقة لمن يخدمك أو يساعدك.", "category": "الأثر الإيجابي"}, {"title": "التركيز على ما يمكنك التحكم به", "tip": "القلق مما لا تملكه يستنزفك؛ وجّه 100% من طاقتك نحو أفعالك وردود أفعالك فقط.", "step": "اقسم ورقة لنصفين: ما أتحكم به / ما لا أتحكم به، وابدأ بالعمل على النصف الأول.", "category": "السكينة"}, {"title": "الاستمرارية تتغلب على الكمال", "tip": "عملٌ جيّد ومنجز اليوم أفضل من عملٍ مثالي لم يبدأ أبداً.", "step": "أنهِ خطوتك اليوم بمستوى جيد بدلاً من تأجيلها بحثاً عن الكمال.", "category": "الإنجاز"}];
+
+    state.wisdomOffset = 0;
+    state.selfDevDone = {};
+
+    function loadSelfDevDone() {
+      try {
+        const raw = localStorage.getItem('otd_selfdev_done_v1');
+        if (raw) state.selfDevDone = JSON.parse(raw) || {};
+      } catch (e) { state.selfDevDone = {}; }
+    }
+
+    function persistSelfDevDone() {
+      try { localStorage.setItem('otd_selfdev_done_v1', JSON.stringify(state.selfDevDone)); } catch (e) {}
+    }
+
+    function getDayOfYear(month, day) {
+      let total = 0;
+      for (let i = 0; i < month - 1; i++) total += (DAYS_IN_MONTH[i] || 30);
+      return total + day;
+    }
+
+    function getTodayWisdom(extraOffset = 0) {
+      const doy = getDayOfYear(state.month, state.day);
+      const idx = (doy - 1 + state.wisdomOffset + extraOffset) % WISDOM_BANK.length;
+      const w = WISDOM_BANK[(idx + WISDOM_BANK.length) % WISDOM_BANK.length];
+      const key = getDateKey(state.month, state.day);
+      return {
+        id: `wisdom-${key}-${idx}`,
+        year: null,
+        category: `حكمة وموعظة • ${w.category}`,
+        text: `«${w.text}» — ${w.author}`,
+        rawText: w.text,
+        author: w.author,
+        subcat: w.category,
+        url: '',
+        sourceTitle: w.author
+      };
+    }
+
+    function getTodaySelfDev(extraOffset = 0) {
+      const doy = getDayOfYear(state.month, state.day);
+      const idx = (doy - 1 + state.wisdomOffset + extraOffset) % SELF_DEV_BANK.length;
+      const s = SELF_DEV_BANK[(idx + SELF_DEV_BANK.length) % SELF_DEV_BANK.length];
+      const key = getDateKey(state.month, state.day);
+      return {
+        id: `selfdev-${key}-${idx}`,
+        doneKey: `${key}-${idx}`,
+        year: null,
+        category: `تنمية الذات • ${s.category}`,
+        title: s.title,
+        text: `${s.title}: ${s.tip} | خطوة اليوم: ${s.step}`,
+        tip: s.tip,
+        step: s.step,
+        subcat: s.category,
+        url: '',
+        sourceTitle: 'نصيحة تنمية الذات'
+      };
+    }
+
+    function toggleSelfDevDone(doneKey) {
+      if (state.selfDevDone[doneKey]) {
+        delete state.selfDevDone[doneKey];
+        showToast('تم إلغاء علامة الإنجاز');
+      } else {
+        state.selfDevDone[doneKey] = true;
+        showToast('أحسنت! تم تسجيل إنجاز نصيحة اليوم ✓');
+      }
+      persistSelfDevDone();
+      renderDailyDose();
+      if (state.view === 'wisdom') renderWisdomView();
+    }
+
+    function buildWisdomCardEl(w) {
+      const saved = isFavorite(w.id);
+      const card = document.createElement('article');
+      card.className = 'dose-card wisdom';
+      card.innerHTML = `
+        <div class="dose-head">
+          <span class="dose-tag">✦ حكمة وموعظة اليوم</span>
+          <span class="dose-subcat">${escapeHtml(w.subcat)}</span>
+        </div>
+        <p class="dose-text">«${escapeHtml(w.rawText)}»</p>
+        <div class="dose-author">— ${escapeHtml(w.author)}</div>
+        <div class="dose-actions">
+          <div class="dose-btn-group">
+            <button type="button" class="btn-soft js-copy-dose" style="font-size: 11.5px; padding: 5px 10px;">نسخ</button>
+            <button type="button" class="btn-soft js-save-dose" style="font-size: 11.5px; padding: 5px 10px;">${saved ? 'محفوظة ★' : 'حفظ ☆'}</button>
+          </div>
+          <button type="button" class="btn-soft js-next-dose" style="font-size: 11.5px; padding: 5px 10px;">حكمة أخرى</button>
+        </div>
+      `;
+      card.querySelector('.js-copy-dose').addEventListener('click', () => copyText(`حكمة اليوم (${state.day} ${ARABIC_MONTHS[state.month - 1]}):\n«${w.rawText}»\n— ${w.author}`));
+      card.querySelector('.js-save-dose').addEventListener('click', () => {
+        toggleFavorite(w);
+        renderDailyDose();
+        if (state.view === 'wisdom') renderWisdomView();
+      });
+      card.querySelector('.js-next-dose').addEventListener('click', () => {
+        state.wisdomOffset++;
+        renderDailyDose();
+        if (state.view === 'wisdom') renderWisdomView();
+      });
+      return card;
+    }
+
+    function buildSelfDevCardEl(s) {
+      const saved = isFavorite(s.id);
+      const isDone = !!state.selfDevDone[s.doneKey];
+      const card = document.createElement('article');
+      card.className = 'dose-card selfdev';
+      card.innerHTML = `
+        <div class="dose-head">
+          <span class="dose-tag">★ نصيحة تنمية الذات</span>
+          <span class="dose-subcat">${escapeHtml(s.subcat)}</span>
+        </div>
+        <h3 class="dose-title">${escapeHtml(s.title)}</h3>
+        <p class="dose-text" style="font-size: 13.5px;">${escapeHtml(s.tip)}</p>
+        <div class="dose-step-box">
+          <span class="dose-step-label">خطوة عملية اليوم:</span>
+          <span>${escapeHtml(s.step)}</span>
+        </div>
+        <div class="dose-actions">
+          <button type="button" class="btn-done ${isDone ? 'completed' : ''} js-done-dose">${isDone ? 'تم التنفيذ ✓' : 'طبّقتها اليوم'}</button>
+          <div class="dose-btn-group">
+            <button type="button" class="btn-soft js-copy-dose" style="font-size: 11.5px; padding: 5px 10px;">نسخ</button>
+            <button type="button" class="btn-soft js-save-dose" style="font-size: 11.5px; padding: 5px 10px;">${saved ? 'محفوظة ★' : 'حفظ ☆'}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector('.js-done-dose').addEventListener('click', () => toggleSelfDevDone(s.doneKey));
+      card.querySelector('.js-copy-dose').addEventListener('click', () => copyText(`نصيحة تنمية الذات (${state.day} ${ARABIC_MONTHS[state.month - 1]}):\n${s.title}\n${s.tip}\nخطوة عملية: ${s.step}`));
+      card.querySelector('.js-save-dose').addEventListener('click', () => {
+        toggleFavorite(s);
+        renderDailyDose();
+        if (state.view === 'wisdom') renderWisdomView();
+      });
+      return card;
+    }
+
+    function renderDailyDose() {
+      const container = document.getElementById('dailyDoseContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      container.appendChild(buildWisdomCardEl(getTodayWisdom(0)));
+      container.appendChild(buildSelfDevCardEl(getTodaySelfDev(0)));
+    }
+
+    function renderWisdomView() {
+      const mainContainer = document.getElementById('wisdomViewMainCards');
+      const extraContainer = document.getElementById('wisdomExtraList');
+      const pill = document.getElementById('wisdomDatePill');
+      const badge = document.getElementById('selfDevStreakBadge');
+      if (pill) pill.textContent = `جرعة يوم ${state.day} ${ARABIC_MONTHS[state.month - 1]}`;
+      if (badge) badge.textContent = `أيام الإنجاز: ${Object.keys(state.selfDevDone).length}`;
+      if (mainContainer) {
+        mainContainer.innerHTML = '';
+        mainContainer.appendChild(buildWisdomCardEl(getTodayWisdom(0)));
+        mainContainer.appendChild(buildSelfDevCardEl(getTodaySelfDev(0)));
+      }
+      if (extraContainer) {
+        extraContainer.innerHTML = '';
+        for (let i = 1; i <= 2; i++) {
+          extraContainer.appendChild(buildWisdomCardEl(getTodayWisdom(i)));
+          extraContainer.appendChild(buildSelfDevCardEl(getTodaySelfDev(i)));
+        }
+      }
+    }
+
+    function initApp() {
+      loadSavedState();
+      loadOtdSub();
+      updateOtdSubUI();
+      initNativeAdMob();
+      document.getElementById('btnOpenSub').addEventListener('click', () => document.getElementById('subModal').classList.remove('hidden'));
+      document.getElementById('btnRemoveAdsBanner').addEventListener('click', () => document.getElementById('subModal').classList.remove('hidden'));
+      document.getElementById('btnRemoveAdsFromFull').addEventListener('click', () => {
+        document.getElementById('interstitialAdModal').classList.add('hidden');
+        document.getElementById('subModal').classList.remove('hidden');
+      });
+      document.getElementById('btnPreviewInterstitial').addEventListener('click', showOtdInterstitial);
+      document.getElementById('btnCloseInterstitial').addEventListener('click', () => document.getElementById('interstitialAdModal').classList.add('hidden'));
+      document.getElementById('btnCloseSub').addEventListener('click', () => document.getElementById('subModal').classList.add('hidden'));
+      document.getElementById('btnSubYearly').addEventListener('click', () => {
+        otdSubPlan = 'yearly'; saveOtdSub(); updateOtdSubUI();
+        document.getElementById('subModal').classList.add('hidden');
+        showToast('تم تفعيل الاشتراك السنوي ($4.99 / سنة) وإزالة الإعلانات');
+      });
+      document.getElementById('btnCancelSubDemo').addEventListener('click', () => {
+        otdSubPlan = null; saveOtdSub(); updateOtdSubUI();
+      });
+ populateMonthsSelect(); updateFavBadge(); updateThemeIcon(); updateAutoStatusLine();
+      document.getElementById('btnPrevDay').addEventListener('click', () => shiftDate(-1));
+      document.getElementById('btnNextDay').addEventListener('click', () => shiftDate(1));
+      document.getElementById('btnToday').addEventListener('click', () => {
+        const now = new Date(); setDate(now.getMonth() + 1, now.getDate());
+      });
+      document.getElementById('selectMonth').addEventListener('change', (e) => {
+        const m = Number(e.target.value); const maxD = DAYS_IN_MONTH[m - 1] || 31;
+        setDate(m, Math.min(state.day, maxD));
+      });
+      document.getElementById('selectDay').addEventListener('change', (e) => setDate(state.month, Number(e.target.value)));
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.displayCount = Number(btn.getAttribute('data-count')); updateCountButtons(); renderCards();
+        });
+      });
+      document.getElementById('btnShuffle').addEventListener('click', () => {
+        const key = getDateKey(state.month, state.day); const entry = state.cache[key]; const items = entry ? entry.items : [];
+        if (items.length > state.displayCount) { state.offset = (state.offset + state.displayCount) % items.length; renderCards(); otdNavCount++; if (otdNavCount % 3 === 0) showOtdInterstitial(); }
+        else showToast('لا توجد أحداث إضافية لهذا اليوم');
+      });
+      loadSelfDevDone();
+      document.getElementById('btnViewDiscover').addEventListener('click', () => switchView('discover'));
+      document.getElementById('btnViewWisdom').addEventListener('click', () => switchView('wisdom'));
+      document.getElementById('btnShuffleWisdom').addEventListener('click', () => { state.wisdomOffset++; renderDailyDose(); renderWisdomView(); });
+      document.getElementById('btnViewMessages').addEventListener('click', () => switchView('messages'));
+      document.getElementById('btnGoToSchedule').addEventListener('click', () => switchView('messages'));
+      document.getElementById('btnViewFavorites').addEventListener('click', () => switchView('favorites'));
+      document.getElementById('btnClearFavorites').addEventListener('click', () => {
+        state.favorites = []; persistFavorites(); updateFavBadge(); renderFavorites(); showToast('تم مسح المحفوظات');
+      });
+      document.getElementById('btnThemeToggle').addEventListener('click', () => {
+        state.isLight = !state.isLight; document.documentElement.classList.toggle('light-theme', state.isLight);
+        persistTheme(); updateThemeIcon();
+      });
+      document.getElementById('btnTriggerPopupNow').addEventListener('click', () => showOnScreenPopup(state.popupIndex + 1));
+      document.getElementById('btnClosePopup').addEventListener('click', hideOnScreenPopup);
+      document.getElementById('btnPopupNext').addEventListener('click', () => showOnScreenPopup(state.popupIndex + 1));
+      document.getElementById('btnPopupSave').addEventListener('click', () => { if (state.currentPopupItem) toggleFavorite(state.currentPopupItem); });
+      document.getElementById('btnSaveSchedule').addEventListener('click', scheduleNativeNotifications);
+      setDate(state.month, state.day).then(() => {
+        setTimeout(() => showOnScreenPopup(0), 900);
+        setInterval(checkScheduledTimeLoop, 15000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
