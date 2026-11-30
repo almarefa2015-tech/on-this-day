@@ -13,14 +13,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unzip app package
+      - name: Unzip app package & apply updated index.html
         run: |
+          if [ -f "index.html" ]; then
+            cp index.html /tmp/new-index.html
+          fi
           if [ -f "on-this-day-android (6).zip" ]; then
             unzip -o "on-this-day-android (6).zip"
           elif [ -f "on-this-day-android (4).zip" ]; then
             unzip -o "on-this-day-android (4).zip"
           else
             unzip -o on-this-day-android.zip
+          fi
+          if [ -f "/tmp/new-index.html" ]; then
+            [ -d "www" ] && cp /tmp/new-index.html www/index.html
+            [ -d "public" ] && cp /tmp/new-index.html public/index.html
+            [ -d "dist" ] && cp /tmp/new-index.html dist/index.html
+            cp /tmp/new-index.html index.html
           fi
 
       - name: Setup Node.js
