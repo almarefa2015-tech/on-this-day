@@ -1,0 +1,8 @@
+{
+  "appId": "com.almarefa.onthisday",
+  "appName": "حدث في مثل هذا اليوم",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}

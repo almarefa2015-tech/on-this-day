@@ -576,6 +576,9 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
   
+    /* Purchases disabled until Play billing is ready; demo ad placeholders hidden */
+    #btnOpenSub, #adBannerSlot, #interstitialAdModal, #subModal { display: none !important; }
+    body { padding-bottom: 70px; }
     .ad-banner {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
       background: linear-gradient(180deg, #171820, #0A0B0E);
@@ -1611,7 +1614,9 @@
     let otdSubPlan = null;
     let otdNavCount = 0;
 
+    const OTD_PURCHASES_ENABLED = false; // turn on only after real Google Play billing is added
     function loadOtdSub() {
+      if (!OTD_PURCHASES_ENABLED) { otdSubPlan = null; return; }
       try { otdSubPlan = localStorage.getItem('otd_sub_plan_v1') || null; } catch (e) {}
     }
     function saveOtdSub() {
@@ -1638,7 +1643,7 @@
     }
     async function showOtdInterstitial() {
       if (await showNativeInterstitialIfReady()) return;
-      if (otdSubPlan) return;
+      if (otdSubPlan || !OTD_PURCHASES_ENABLED) return;
       const modal = document.getElementById('interstitialAdModal');
       const closeBtn = document.getElementById('btnCloseInterstitial');
       modal.classList.remove('hidden');
@@ -1899,6 +1904,42 @@
     }
 
     window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+  <div id="otdFooter" style="text-align:center; font-size:11.5px; color:var(--text-muted); padding:18px 14px 8px; line-height:1.9;">
+    الأحداث التاريخية مأخوذة من <a href="https://ar.wikipedia.org" target="_blank" rel="noopener noreferrer" class="source-link">ويكيبيديا العربية</a>
+    ومتاحة بموجب رخصة <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ar" target="_blank" rel="noopener noreferrer" class="source-link">CC BY-SA 4.0</a>.<br>
+    للدعم والشكاوى: <a href="mailto:eng.khaled.musician@gmail.com" class="source-link">eng.khaled.musician@gmail.com</a><br>
+    <a href="#" id="btnFooterRate" class="source-link">قيّم التطبيق ⭐</a> • Nile Safe Studio
+  </div>
+
+  <div id="rateModal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+      <h2 style="font-size:18px; font-weight:900; color:var(--gold-text); margin-bottom:8px;">عجبك التطبيق؟ ⭐</h2>
+      <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:16px;">تقييمك على Google Play بيساعدنا نكمّل ونضيف معلومات أكتر كل يوم.</p>
+      <button id="btnRateNow" type="button" class="btn-gold" style="width:100%; padding:11px; margin-bottom:8px;">قيّم التطبيق الآن</button>
+      <button id="btnRateLater" type="button" class="btn-soft" style="width:100%;">لاحقاً</button>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.almarefa.onthisday';
+      function openStore(){ try { localStorage.setItem('otd_rated_v1','1'); } catch(e){} location.href = PLAY_URL; }
+      function hide(){ document.getElementById('rateModal').classList.add('hidden'); }
+      document.getElementById('btnRateNow').addEventListener('click', () => { hide(); openStore(); });
+      document.getElementById('btnRateLater').addEventListener('click', () => { hide(); try { localStorage.setItem('otd_rate_next', String((+localStorage.getItem('otd_opens')||0) + 6)); } catch(e){} });
+      document.getElementById('btnFooterRate').addEventListener('click', (e) => { e.preventDefault(); openStore(); });
+      // Ask for a rating after the user has come back to the app a few times (a good moment), never on first use
+      try {
+        const opens = (+localStorage.getItem('otd_opens') || 0) + 1;
+        localStorage.setItem('otd_opens', String(opens));
+        const next = +localStorage.getItem('otd_rate_next') || 4;
+        if (!localStorage.getItem('otd_rated_v1') && opens >= next) {
+          setTimeout(() => document.getElementById('rateModal').classList.remove('hidden'), 6000);
+        }
+      } catch(e){}
+    })();
   </script>
 </body>
 </html>
