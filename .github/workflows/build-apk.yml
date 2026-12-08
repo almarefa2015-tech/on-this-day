@@ -19,6 +19,7 @@ jobs:
         run: |
           mkdir -p www
           cp index.html www/index.html
+          cp intro.mp4 www/intro.mp4
 
       - uses: actions/setup-node@v4
         with:
