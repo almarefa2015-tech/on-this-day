@@ -3,7 +3,7 @@ const fs = require('fs');
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 let xml = fs.readFileSync(manifestPath, 'utf8');
 if (!xml.includes('xmlns:tools=')) xml = xml.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ');
-if (!xml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
+if (process.env.ENABLE_ADS === '1' && !xml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
   xml = xml.replace('</application>', '        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-2190356904946294~4400577603"/>\n    </application>');
 }
 // Daily messages do not need exact alarms (Play restricts this permission); plugin falls back to inexact scheduling.
